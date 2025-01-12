@@ -1,0 +1,46 @@
+table {
+    width: 100%;
+  }
+  
+  .forward-view {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  .main-content {
+    width: 95%;
+  }
+  
+  .table {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  .mat-mdc-header-row.mdc-data-table__header-row.cdk-header-row {
+      color: white;
+      background-color: #0165B2;
+  }
+  
+  .button-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    background-color: white;
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+    border-radius: 5px;
+    transition: 0.2s ease;
+    gap: 0.3rem;
+  }
+  
+  .button-action:hover {
+    background-color: #0165B2;
+    color: white;
+  }
+  
+  .button-action:active {
+    background-color: #005493;
+  }

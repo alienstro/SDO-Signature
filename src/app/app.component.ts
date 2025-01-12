@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { MatDrawerMode } from '@angular/material/sidenav';
+import { NavigationEnd, Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +9,16 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'SDO-Signature';
+
+  showSideBar: boolean = true;
+  sideBarOpen = true;
+  sideBarMode: MatDrawerMode = 'side';
+
+  constructor(private router: Router) {
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.showSideBar = this.router.url !== '/login';
+      }
+    });
+  }
 }
