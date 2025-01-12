@@ -7,9 +7,10 @@ import { RequestService } from '../services/request.service';
 import { SnackbarService } from '../services/snackbar.service';
 
 @Component({
-  selector: 'app-form-view',
-  templateUrl: './form-view.component.html',
-  styleUrl: './form-view.component.css'
+    selector: 'app-form-view',
+    templateUrl: './form-view.component.html',
+    styleUrl: './form-view.component.css',
+    standalone: false
 })
 export class FormViewComponent implements OnInit {
   application_id: number = 0;

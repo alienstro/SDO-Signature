@@ -9,9 +9,10 @@ import { FormViewComponent } from '../form-view/form-view.component';
 import { ApplicationService } from '../services/application.service';
 
 @Component({
-  selector: 'app-forward-view',
-  templateUrl: './forward-view.component.html',
-  styleUrl: './forward-view.component.css'
+    selector: 'app-forward-view',
+    templateUrl: './forward-view.component.html',
+    styleUrl: './forward-view.component.css',
+    standalone: false
 })
 export class ForwardViewComponent {
   loanDetails: LoanDetails[] = [];
