@@ -1,1 +1,23 @@
-<p>endorse works!</p>
+<div class="endorse">
+    <div class="main">
+        <div class="header">
+            <h1>Signature</h1>
+            <div class="undo">
+                <button class="button-1" (click)="clearSignature()">Undo</button>
+            </div>
+        </div>
+
+        <div class="signature-container">
+            <canvas #signaturePad class="signature-canvas" width="800" height="300"></canvas>
+        </div>
+
+        <div class="footer">
+            <div class="cancel">
+                <button class="button-1" (click)="cancel()">Cancel</button>
+            </div>
+            <div class="confirm">
+                <button class="button-1" (click)="confirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>

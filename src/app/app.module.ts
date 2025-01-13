@@ -33,7 +33,6 @@ import { EndorseComponent } from './endorse/endorse.component';
     FormViewComponent,
     ForwardViewComponent,
     AssessViewComponent,
-    EndorseComponent,
   ],
   imports: [
     BrowserModule,

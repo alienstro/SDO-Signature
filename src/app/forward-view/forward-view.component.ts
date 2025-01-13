@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { FormViewComponent } from '../form-view/form-view.component';
 import { ApplicationService } from '../services/application.service';
 import { AssessViewComponent } from '../assess-view/assess-view.component';
+import { EndorseComponent } from '../endorse/endorse.component';
 
 @Component({
     selector: 'app-forward-view',
@@ -35,6 +36,10 @@ export class ForwardViewComponent {
 
   openAssessmentForm(loan: LoanDetails): void {
     this.dialog.open(AssessViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan }})
+  }
+
+  openEndorse(loan: LoanDetails): void {
+    this.dialog.open(EndorseComponent, { width: '50rem', maxWidth: '50rem', height: '21.5rem', data: { loan: loan }})
   }
 
   ngAfterViewInit() {

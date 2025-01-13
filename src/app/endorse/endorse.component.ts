@@ -1,12 +1,102 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, Inject, ViewChild } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import SignaturePad from 'signature_pad';
+import { ApplicationService } from '../services/application.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { RequestService } from '../services/request.service';
+import { TokenService } from '../services/token.service';
 
 @Component({
   selector: 'app-endorse',
-  standalone: false,
-  
+  standalone: true,
+
   templateUrl: './endorse.component.html',
   styleUrl: './endorse.component.css'
 })
 export class EndorseComponent {
+  @ViewChild('signaturePad', { static: true }) signaturePadElement!: ElementRef<HTMLCanvasElement>;
+  signaturePad!: SignaturePad;
 
+  application_id!: number;
+
+  constructor(
+    public dialogRef: MatDialogRef<EndorseComponent>, 
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private requestService: RequestService, 
+    private snackbar: MatSnackBar, 
+    private tokenService: TokenService
+  ) {
+    this.application_id = this.data.loan.application_id;
+   }
+
+  ngAfterViewInit(): void {
+    const canvas = this.signaturePadElement.nativeElement;
+
+    canvas.width = 760;
+    canvas.height = 145;
+
+    this.signaturePad = new SignaturePad(canvas);
+  }
+
+  clearSignature(): void {
+    this.signaturePad.clear();
+  }
+
+  confirm(): void {
+    if (this.signaturePad.isEmpty()) {
+      this.snackbar.open('Please provide a signature before confirming.');
+      return;
+    }
+
+    const department_id = this.tokenService.userRoleToken(this.tokenService.decodeToken())
+    const staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken())
+
+    const signatureImage = this.signaturePad.toDataURL('image/png');
+
+    const data = {
+      signature: signatureImage,
+      department_id: department_id,
+      staff_id: staff_id,
+      application_id: this.application_id
+    }
+
+    this.requestService.submitSignature(data).subscribe(
+      (response) => {
+        this.snackbar.open('Signature confirmed and uploaded successfully.');
+        this.dialogRef.close();
+      },
+      (error) => {
+        console.error('Error uploading signature:', error);
+        this.snackbar.open('Failed to upload signature.');
+      }
+    );
+  }
+
+  cancel(): void {
+    this.clearSignature();
+    this.dialogRef.close();
+  }
+
+  // private sendToBackend(signatureImage: string): void {
+  //   // Example POST request to backend
+  //   const payload = { signature: signatureImage };
+
+  //   fetch('https://your-backend-api-endpoint/signature', {
+  //     method: 'POST',
+  //     headers: {
+  //       'Content-Type': 'application/json'
+  //     },
+  //     body: JSON.stringify(payload)
+  //   })
+  //     .then(response => response.json())
+  //     .then(data => {
+  //       console.log('Signature uploaded successfully:', data);
+  //       alert('Signature confirmed and uploaded.');
+  //     })
+  //     .catch(error => {
+  //       console.error('Error uploading signature:', error);
+  //       alert('Failed to upload signature.');
+  //     });
+  // }
 }
+

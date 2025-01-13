@@ -23,9 +23,13 @@ export class RequestService {
     return this.http.post<LoginResponse>(API_URL+'login', data);
   }
 
-  updateApprovalOSDS(data: any): Observable<any> {
-    console.log(data);
-    return this.http.patch(`${API_URL}` + `updateApprovalOSDS`, data);
+  // updateApprovalOSDS(data: any): Observable<any> {
+  //   console.log(data);
+  //   return this.http.patch(`${API_URL}` + `updateApprovalOSDS`, data);
+  // }
+
+  submitSignature(data: any): Observable<any> {
+    return this.http.post(`${API_URL}` + `submitSignature`, data);
   }
 
   // addLoanApplication(data: any): Observable<any> {

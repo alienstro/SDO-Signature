@@ -1,1 +1,1 @@
-export const API_URL = 'http://localhost/sdo_api_v1/API/accounting/';
+export const API_URL = 'http://localhost/sdo_api_v1/API/endorsing/';

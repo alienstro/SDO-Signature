@@ -66,7 +66,6 @@ export class ApplicationService {
   getBorrowersInformationById(applicationId: number): Observable<BorrowersInformation[]> {
     return this.http.get<BorrowersInformation[]>(`${API_URL}/borrowersInformationById/${applicationId}`);
   }
-  
 
   getLoanApplicationState() {
     return this._loanApplication.getValue();
@@ -99,4 +98,6 @@ export class ApplicationService {
   setBorrowersInformationState(setBorrowersInformationState: BorrowersInformation[]) {
     this._borrowersInformation.next(setBorrowersInformationState);
   }
+
+ 
 }
