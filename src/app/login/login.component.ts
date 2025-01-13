@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
 
     this.loginService.login(loginData).subscribe(
       (response) => {
-        console.log("User Logged in: ", response);
+        // console.log("User Logged in: ", response);
 
         this.setTokenInCookie(response.token);
         this.navigateBasedOnRole(response.role);
@@ -48,7 +48,7 @@ export class LoginComponent implements OnInit {
   navigateBasedOnRole(role: string) {
     role = this.authService.getRole();
 
-    console.log(role)
+    // console.log(role)
 
     if (role === '4' || '5' || '6') {
       this.router.navigate(['/forward-view']);

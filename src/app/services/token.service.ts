@@ -33,6 +33,11 @@ export class TokenService {
     }
   }
 
+  clearToken(): void {
+    const token = this.cookieService.get('token');
+    localStorage.removeItem(token);
+  }
+
   decodeToken() {
     const usertoken = this.getToken();
     if (usertoken) {
@@ -42,17 +47,26 @@ export class TokenService {
     return null;
   }
 
-  usernameToken(decodedToken: any): string {
-    if (decodedToken && decodedToken.data && decodedToken.data.name) {
-      return decodedToken.data.name;
+  firstNameToken(decodedToken: any): string {
+    if (decodedToken && decodedToken.data && decodedToken.data.first_name) {
+      return decodedToken.data.first_name;
     } else {
       return '';
     }
   }
 
+  lastNameToken(decodedToken: any): string {
+    if (decodedToken && decodedToken.data && decodedToken.data.last_name) {
+      return decodedToken.data.last_name;
+    } else {
+      return '';
+    }
+  }
+
+
   userIDToken(decodedToken: any): number {
-    if (decodedToken && decodedToken.data && decodedToken.data.user) {
-      return decodedToken.data.user;
+    if (decodedToken && decodedToken.data && decodedToken.data.staff_id) {
+      return decodedToken.data.staff_id;
     } else {
       return 0;
     }

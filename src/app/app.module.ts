@@ -23,6 +23,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 import { FormViewComponent } from './form-view/form-view.component';
 import { ForwardViewComponent } from './forward-view/forward-view.component';
 import { AssessViewComponent } from './assess-view/assess-view.component';
+import { EndorseComponent } from './endorse/endorse.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { AssessViewComponent } from './assess-view/assess-view.component';
     FormViewComponent,
     ForwardViewComponent,
     AssessViewComponent,
+    EndorseComponent,
   ],
   imports: [
     BrowserModule,

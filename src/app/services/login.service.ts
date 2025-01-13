@@ -26,7 +26,7 @@ export class LoginService {
   }
 
   login(postData: any): Observable<any> {
-    return this.http.post(this.apiUrl, postData); 
+    return this.http.post(this.apiUrl, postData);
   }
 
   public LoggedIn(): void {
@@ -43,5 +43,6 @@ export class LoginService {
   public userLoggedOut(): void {
     this._loadValues.next(null);
     this._adminLoadValues.next(null);
+    this.tokenService.clearToken();
   }
 }
