@@ -7,6 +7,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
 import { FormViewComponent } from '../form-view/form-view.component';
 import { ApplicationService } from '../services/application.service';
+import { AssessViewComponent } from '../assess-view/assess-view.component';
 
 @Component({
     selector: 'app-forward-view',
@@ -30,6 +31,10 @@ export class ForwardViewComponent {
 
   openFormDetails(loan: LoanDetails): void {
     this.dialog.open(FormViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan } })
+  }
+
+  openAssessmentForm(loan: LoanDetails): void {
+    this.dialog.open(AssessViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan }})
   }
 
   ngAfterViewInit() {

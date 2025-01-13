@@ -14,6 +14,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSortModule } from '@angular/material/sort';
 import { HttpClientModule } from '@angular/common/http'; 
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -21,6 +22,7 @@ import { LoginComponent } from './login/login.component';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { FormViewComponent } from './form-view/form-view.component';
 import { ForwardViewComponent } from './forward-view/forward-view.component';
+import { AssessViewComponent } from './assess-view/assess-view.component';
 
 @NgModule({
   declarations: [
@@ -28,7 +30,8 @@ import { ForwardViewComponent } from './forward-view/forward-view.component';
     LoginComponent,
     SidebarComponent,
     FormViewComponent,
-    ForwardViewComponent
+    ForwardViewComponent,
+    AssessViewComponent,
   ],
   imports: [
     BrowserModule,
@@ -46,7 +49,8 @@ import { ForwardViewComponent } from './forward-view/forward-view.component';
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
-    HttpClientModule
+    HttpClientModule,
+    MatCheckboxModule
   ],
   providers: [],
   bootstrap: [AppComponent]

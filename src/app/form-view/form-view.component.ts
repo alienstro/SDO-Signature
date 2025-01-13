@@ -40,30 +40,6 @@ export class FormViewComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  forwardToAccounting() {
-
-    const data = {
-      is_approved_osds: 'Approved',
-      application_id: this.application_id
-    }
-
-    this.requestService.updateApprovalOSDS(data).subscribe({
-      next: (res) => {
-        console.log(res);
-
-        if (res.success) {
-          this.snackbarService.showSnackbar('Forwarded to Accounting successfully!');
-        } else {
-          this.snackbarService.showSnackbar('Failed to forward to Accounting. Please try again.');
-        }
-      },
-      error: (err) => {
-        console.error(err);
-        this.snackbarService.showSnackbar('An error occurred while forwarding the application.');
-      },
-    });
-  }
-
   purposeArr = [
     "Hospitalization/Medical",
     "Long Medication/Rehabilitation",

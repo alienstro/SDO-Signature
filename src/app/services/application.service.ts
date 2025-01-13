@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, forkJoin, Observable } from 'rxjs';
-import { BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails } from '../interface/interfaces';
+import { Assessment, BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails } from '../interface/interfaces';
 import { API_URL } from '../constant';
 
 @Injectable({
@@ -14,12 +14,14 @@ export class ApplicationService {
   private _coMakersInformation = new BehaviorSubject<CoMakersInformation[]>([]);
   private _borrowersInformation = new BehaviorSubject<BorrowersInformation[]>([]);
   private _mergedLoanApplicationDetails = new BehaviorSubject<MergedLoanApplicationDetails[]>([]);
+  private _assessmentForm = new BehaviorSubject<Assessment[]>([]);
 
   loanApplication$ = this._loanApplication.asObservable();
   loanDetails$ = this._loanDetails.asObservable();
   coMakersInformation$ = this._coMakersInformation.asObservable();
   borrowersInformation$ = this._borrowersInformation.asObservable();
   mergedLoanApplicationDetails$ = this._mergedLoanApplicationDetails.asObservable();
+  assessmentForm$ = this._assessmentForm.asObservable();
 
   constructor(private http: HttpClient) {
     forkJoin({
@@ -31,6 +33,14 @@ export class ApplicationService {
 
   getLoanApplication(): Observable<LoanApplication[]> {
     return this.http.get<LoanApplication[]>(`${API_URL}/loanApplication`);
+  }
+
+  getAssessmentDetails(): Observable<Assessment[]> {
+    return this.http.get<Assessment[]>(`${API_URL}/getAssessmentDetails`);
+  }
+
+  getAssessmentDetailsById(applicationId: number): Observable<Assessment[]> {
+    return this.http.get<Assessment[]>(`${API_URL}/getAssessmentDetailsById/${applicationId}`);
   }
 
   getLoanDetails(): Observable<LoanDetails[]> {
