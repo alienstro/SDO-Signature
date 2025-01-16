@@ -105,3 +105,27 @@
   background-color: #f9f9f9;
   width: 100rem;
 }
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.button-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: none;
+  background-color: #0165b2;
+  color: white;
+  padding: 0.6rem 1.5rem 0.6rem 1.5rem;
+  border-radius: 5px;
+  transition: 0.2s ease;
+  gap: 0.3rem;
+}
+
+.button-action:hover {
+    cursor: pointer;
+    background-color: #004e89;
+}

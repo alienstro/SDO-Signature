@@ -28,7 +28,7 @@ export class EndorseComponent {
     private snackbar: MatSnackBar,
     private tokenService: TokenService
   ) {
-    this.application_id = this.data.loan.application_id;
+    this.application_id = this.data.application_id;
     this.staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken());
     this.department_id = this.tokenService.userRoleToken(this.tokenService.decodeToken());
   }

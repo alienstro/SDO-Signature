@@ -1,7 +1,7 @@
 <div class="user-view">
     <div class="main">
         <div class="header">
-            <h1 class="header-text"><span class="back" (click)="goBack()">Forward</span> > 12345</h1>
+            <h1 class="header-text"><span class="back" (click)="goBack()">Endorse</span> > 12345</h1>
         </div>
 
         <div class="table">
@@ -115,7 +115,7 @@
                             </tr>
                         </table>
                     </mat-tab>
-                    <mat-tab label="CoWoker's Information">
+                    <mat-tab label="CoWorker's Information">
                         <table class="details-table">
                             <tr>
                                 <td>Employee Number</td>
@@ -164,8 +164,27 @@
                         </table>
                     </mat-tab>
 
+                    <mat-tab label="Loan Application Form">
+
+                        pdf
+
+                    </mat-tab>
+
+                    <mat-tab label="Assessment Form">
+
+                        pdf
+
+                    </mat-tab>
+
                 </mat-tab-group>
             </div>
+
+            <div class="buttons">
+                <button class="button-action" (click)="openEndorse()">
+                    <span>Endorse</span>
+                </button>
+            </div>
+       
         </div>
 
     </div>

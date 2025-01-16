@@ -1,5 +1,27 @@
 <div class="forward-view">
     <div class="main-content">
+
+        <div class="header">
+            <h1 class="header-text">Endorse</h1>
+        </div>
+
+        <div class="search">
+            <div class="search">
+                <img class='search-img' src="/magnifying_glass.svg" alt="magnifying_glass">
+                <input type="text" placeholder="Search Employee" class='search-input'>
+            </div>
+
+            <div class="status-filter">
+                <div class="form-field">
+                    <select required>
+                        <option value="noFilter">Filter Status</option>
+                        <option value="not_endorsed">Not Endorse</option>
+                        <option value="endorse">Endorse</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
         <div class="table">
             <div class="mat-elevation-z8">
                 <table mat-table [dataSource]="dataSource" matSort>
