@@ -27,7 +27,7 @@ export class ForwardViewComponent {
 
   }
 
-  displayedColumns: string[] = ['loan_details_id', 'last_name', 'first_name', 'middle_name', 'loan_amount', 'type_of_loan', 'purpose', 'date_submitted', 'action'];
+  displayedColumns: string[] = ['loan_details_id', 'last_name', 'first_name', 'middle_name', 'loan_amount', 'type_of_loan', 'purpose', 'date_submitted', 'action', 'status'];
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
