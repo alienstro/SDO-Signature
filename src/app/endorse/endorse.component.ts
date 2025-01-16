@@ -18,16 +18,20 @@ export class EndorseComponent {
   signaturePad!: SignaturePad;
 
   application_id!: number;
+  staff_id!: number;
+  department_id!: string;
 
   constructor(
-    public dialogRef: MatDialogRef<EndorseComponent>, 
+    public dialogRef: MatDialogRef<EndorseComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private requestService: RequestService, 
-    private snackbar: MatSnackBar, 
+    private requestService: RequestService,
+    private snackbar: MatSnackBar,
     private tokenService: TokenService
   ) {
     this.application_id = this.data.loan.application_id;
-   }
+    this.staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken());
+    this.department_id = this.tokenService.userRoleToken(this.tokenService.decodeToken());
+  }
 
   ngAfterViewInit(): void {
     const canvas = this.signaturePadElement.nativeElement;
@@ -48,8 +52,8 @@ export class EndorseComponent {
       return;
     }
 
-    const department_id = this.tokenService.userRoleToken(this.tokenService.decodeToken())
-    const staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken())
+    const department_id = this.department_id;
+    const staff_id = this.staff_id;
 
     const signatureImage = this.signaturePad.toDataURL('image/png');
 
@@ -60,16 +64,43 @@ export class EndorseComponent {
       application_id: this.application_id
     }
 
-    this.requestService.submitSignature(data).subscribe(
-      (response) => {
-        this.snackbar.open('Signature confirmed and uploaded successfully.');
-        this.dialogRef.close();
-      },
-      (error) => {
-        console.error('Error uploading signature:', error);
-        this.snackbar.open('Failed to upload signature.');
-      }
-    );
+    if (department_id === "4") {
+      console.log("Department: HR")
+      this.requestService.submitSignatureHR(data).subscribe(
+        (response) => {
+          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.dialogRef.close();
+        },
+        (error) => {
+          console.error('Error uploading signature:', error);
+          this.snackbar.open('Failed to upload signature.');
+        }
+      );
+    } else if (department_id === "5") {
+      console.log("Department: Admin")
+      this.requestService.submitSignatureAdmin(data).subscribe(
+        (response) => {
+          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.dialogRef.close();
+        },
+        (error) => {
+          console.error('Error uploading signature:', error);
+          this.snackbar.open('Failed to upload signature.');
+        }
+      );
+    } else {
+      console.log("Department: Legal")
+      this.requestService.submitSignatureLegal(data).subscribe(
+        (response) => {
+          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.dialogRef.close();
+        },
+        (error) => {
+          console.error('Error uploading signature:', error);
+          this.snackbar.open('Failed to upload signature.');
+        }
+      );
+    }
   }
 
   cancel(): void {

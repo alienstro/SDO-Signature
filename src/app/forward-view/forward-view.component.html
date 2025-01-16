@@ -56,12 +56,12 @@
                     <ng-container matColumnDef="action">
                         <th mat-header-cell *matHeaderCellDef> Action </th>
                         <td mat-cell *matCellDef="let loan">
-                            <button class="button-action" (click)="openFormDetails(loan)">
+                            <button class="button-action" (click)="openView(loan)">
                                 <img src="/previewpane.svg" alt="eye button icon">
-                                <span>Loan Application</span>
+                                <span>View</span>
                             </button>
 
-                            <button class="button-action" (click)="openAssessmentForm(loan)">
+                            <!-- <button class="button-action" (click)="openAssessmentForm(loan)">
                                 <img src="/previewpane.svg" alt="eye button icon">
                                 <span>Assessment</span>
                             </button>
@@ -69,7 +69,7 @@
                             <button class="button-action" (click)="openEndorse(loan)">
                                 <img src="/checked.svg" alt="eye button icon">
                                 <span>Endorse</span>
-                            </button>
+                            </button> -->
                         </td>
                     </ng-container>
 

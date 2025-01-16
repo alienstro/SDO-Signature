@@ -9,19 +9,21 @@ import { FormViewComponent } from '../form-view/form-view.component';
 import { ApplicationService } from '../services/application.service';
 import { AssessViewComponent } from '../assess-view/assess-view.component';
 import { EndorseComponent } from '../endorse/endorse.component';
+import { UserViewComponent } from '../user-view/user-view.component';
+import { Router } from '@angular/router';
 
 @Component({
-    selector: 'app-forward-view',
-    templateUrl: './forward-view.component.html',
-    styleUrl: './forward-view.component.css',
-    standalone: false
+  selector: 'app-forward-view',
+  templateUrl: './forward-view.component.html',
+  styleUrl: './forward-view.component.css',
+  standalone: false
 })
 export class ForwardViewComponent {
   loanDetails: LoanDetails[] = [];
 
   dataSource: MatTableDataSource<LoanDetails> = new MatTableDataSource();
 
-  constructor(public dialog: MatDialog, private applicationService: ApplicationService) {
+  constructor(public dialog: MatDialog, private applicationService: ApplicationService, private router: Router) {
 
   }
 
@@ -30,16 +32,20 @@ export class ForwardViewComponent {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
 
+  openView(loan: LoanDetails): void {
+    this.router.navigate(['/user-view'], { state: { loanDetails: loan } });
+  }
+
   openFormDetails(loan: LoanDetails): void {
     this.dialog.open(FormViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan } })
   }
 
   openAssessmentForm(loan: LoanDetails): void {
-    this.dialog.open(AssessViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan }})
+    this.dialog.open(AssessViewComponent, { width: '90rem', maxWidth: '90rem', height: '55rem', data: { loan: loan } })
   }
 
   openEndorse(loan: LoanDetails): void {
-    this.dialog.open(EndorseComponent, { width: '50rem', maxWidth: '50rem', height: '21.5rem', data: { loan: loan }})
+    this.dialog.open(EndorseComponent, { width: '50rem', maxWidth: '50rem', height: '21.5rem', data: { loan: loan } })
   }
 
   ngAfterViewInit() {

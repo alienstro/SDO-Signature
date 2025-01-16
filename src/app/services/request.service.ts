@@ -28,8 +28,16 @@ export class RequestService {
   //   return this.http.patch(`${API_URL}` + `updateApprovalOSDS`, data);
   // }
 
-  submitSignature(data: any): Observable<any> {
-    return this.http.post(`${API_URL}` + `submitSignature`, data);
+  submitSignatureHR(data: any): Observable<any> {
+    return this.http.post(`${API_URL}` + `submitSignatureHR`, data);
+  }
+
+  submitSignatureAdmin(data: any): Observable<any> {
+    return this.http.post(`${API_URL}` + `submitSignatureAdmin`, data);
+  }
+
+  submitSignatureLegal(data: any): Observable<any> {
+    return this.http.post(`${API_URL}` + `submitSignatureLegal`, data);
   }
 
   // addLoanApplication(data: any): Observable<any> {

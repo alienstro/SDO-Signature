@@ -25,5 +25,9 @@ export class SidebarComponent{
     this.loginService.userLoggedOut();
   }
 
+  applications(): void {
+    this.router.navigate(['/forward-view'])
+  }
+
 
 }
