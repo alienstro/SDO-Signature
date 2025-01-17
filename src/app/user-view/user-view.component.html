@@ -193,170 +193,211 @@
 
                                     <tr>
                                         <td>Loan Application Form (LAF)</td>
-                                        <td>{{this.assessmentDetails[0].loan_application_form === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].loan_application_form === '1'? 'Checked' :
+                                            '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Authorization To Deduct</td>
-                                        <td>{{this.assessmentDetails[0].authorization_to_deduct === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].authorization_to_deduct === '1'? 'Checked' :
+                                            '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Latest Copy of pay slip</td>
-                                        <td>{{this.assessmentDetails[0].latest_pay_slip === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].latest_pay_slip === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
 
                                     <tr>
                                         <td>Photocopy of Deped ID</td>
-                                        <td>{{this.assessmentDetails[0].photocopy_deped_id === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].photocopy_deped_id === '1'? 'Checked' :
+                                            '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Document showing proof has at least 2 years experience</td>
-                                        <td>{{this.assessmentDetails[0].proof_co_terminus === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].proof_co_terminus === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
 
-                                    
+
                                     <tr>
                                         <td>Others</td>
-                                        <td>{{this.assessmentDetails[0].others === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].others === '1'? 'Checked' : '-----'}}</td>
                                     </tr>
 
-                                    
+
                                     <tr>
                                         <td>Additional Documents for Additional Loans</td>
-
+                                        <td>-----</td>
                                     </tr>
 
-                                    
+
                                     <tr>
                                         <td>Letter of Request</td>
-                                        <td>{{this.assessmentDetails[0].letter_of_request === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].letter_of_request === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
 
                                     <tr>
                                         <td>Hospitalization/Medical Expenses</td>
-                                        <td>{{this.assessmentDetails[0].hospitalization === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].hospitalization === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
 
 
                                     <tr>
                                         <td>Medical Abstract/Certicate/Prescription/Diagnosis</td>
-                                        <td>{{this.assessmentDetails[0].medical_abstract === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].medical_abstract === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
 
 
                                     <tr>
                                         <td>Barangay/LGU Certificate</td>
-                                        <td>{{this.assessmentDetails[0].barangay === '1'? 'Checked' : 'None'}}</td>
+                                        <td>{{this.assessmentDetails[0].barangay === '1'? 'Checked' : '-----'}}</td>
                                     </tr>
 
-                     
+
 
 
                                 </table>
 
                             </mat-tab>
-                            <mat-tab label="Borrower's Information">
+                            <mat-tab label="Completeness and Veracity of Submitted Documents">
                                 <table class="details-table">
                                     <tr>
-                                        <td>Employee Number</td>
-                                        <td>{{this.borrowersInformation[0].employee_number}}</td>
+                                        <td>Signed and completely filled out LAF</td>
+                                        <td>{{this.assessmentDetails[0].signed_filled_laf === '1'? 'Checked' : '-----'}}
+                                        </td>
                                     </tr>
                                     <tr>
-                                        <td>Employee Name</td>
-                                        <td>{{this.borrowersInformation[0].first_name}}
-                                            {{this.borrowersInformation[0].last_name}}</td>
+                                        <td>Complete supporting documents for type of loan</td>
+                                        <td>{{this.assessmentDetails[0].complete_supporting_documents === '1'? 'Checked'
+                                            : '-----'}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Mobile No.</td>
-                                        <td>{{this.borrowersInformation[0].mobile_number}}</td>
+                                        <td>Signature on LAF are by authorized signatories</td>
+                                        <td>{{this.assessmentDetails[0].authorized_signature_laf === '1'? 'Checked' :
+                                            '-----'}}</td>
                                     </tr>
-                                    <tr>
-                                        <td>Address</td>
-                                        <td>{{this.borrowersInformation[0].region}},
-                                            {{this.borrowersInformation[0].province}},
-                                            {{this.borrowersInformation[0].street}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Employment Status</td>
-                                        <td>{{this.borrowersInformation[0].employment_status}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Date of Birth</td>
-                                        <td>{{this.borrowersInformation[0].date_of_birth}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Age</td>
-                                        <td>{{this.borrowersInformation[0].age}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Office</td>
-                                        <td>{{this.borrowersInformation[0].office}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Office Tel No.</td>
-                                        <td>{{this.borrowersInformation[0].office_tel_number}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Monthy Salary</td>
-                                        <td>{{this.borrowersInformation[0].monthly_salary}}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Years In Service</td>
-                                        <td>{{this.borrowersInformation[0].years_in_service}}</td>
-                                    </tr>
+
                                 </table>
                             </mat-tab>
-                            <mat-tab label="CoWorker's Information">
+                            <mat-tab label="Eligibility of the Borrower and Co-Maker">
                                 <table class="details-table">
                                     <tr>
-                                        <td>Employee Number</td>
-                                        <td>{{this.coMakersInformation[0].co_employee_number}}</td>
+                                        <td>Borrower will not reach the mandatory age retirement on or before the
+                                            maturity of his/her loan</td>
+                                        <td>{{this.assessmentDetails[0].borrower_reaches_retirement === '1'? 'Checked' :
+                                            '-----'}}</td>
+                                        <td>{{this.assessmentDetails[0].borrowers_age}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Employee Name</td>
-                                        <td>{{this.coMakersInformation[0].co_first_name}}
-                                            {{this.coMakersInformation[0].co_last_name}}</td>
+                                        <td>Co-Maker will not reach the mandatory age retirement on or before the
+                                            maturity of his/her loan</td>
+                                        <td>{{this.assessmentDetails[0].comakers_reaches_retirement === '1'? 'Checked' :
+                                            '-----'}}</td>
+                                        <td>{{this.assessmentDetails[0].comakers_age}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Mobile No.</td>
-                                        <td>{{this.coMakersInformation[0].co_mobile_number}}</td>
+                                        <td>Borrower has Outstanding PF Loan Balance</td>
+                                        <td>{{this.assessmentDetails[0].borrowers_has_outstanding_balance === '1'?
+                                            'Checked' : '-----'}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Address</td>
-                                        <td>{{this.coMakersInformation[0].co_region}},
-                                            {{this.coMakersInformation[0].co_province}},
-                                            {{this.coMakersInformation[0].co_street}}</td>
+                                        <td>Current Loan Balance</td>
+                                        <td>{{this.assessmentDetails[0].current_loan_balance}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Employment Status</td>
-                                        <td>{{this.coMakersInformation[0].co_employment_status}}</td>
+                                        <td>Past Due Loans</td>
+                                        <td>{{this.assessmentDetails[0].past_due_loan}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Date of Birth</td>
-                                        <td>{{this.coMakersInformation[0].co_date_of_birth}}</td>
+                                        <td>No. of Years past-due</td>
+                                        <td>{{this.assessmentDetails[0].number_of_years_past_due}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>No. of Months past-due</td>
+                                        <td>{{this.assessmentDetails[0].number_of_months_past_due}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Age</td>
-                                        <td>{{this.coMakersInformation[0].co_age}}</td>
+                                        <td>Borrower's NET Take-Home Pay after deduction of monthly amortization of the
+                                            loan being applied for is equal to or higher than the required threshold for
+                                            the current year</td>
+                                        <td>{{this.assessmentDetails[0].borrowers_take_home_pay === '1'?
+                                            'Checked' : '-----'}}</td>
                                     </tr>
                                     <tr>
-                                        <td>Office</td>
-                                        <td>{{this.coMakersInformation[0].co_office}}</td>
+                                        <td>For Renewal of loans: Borrower has paid at least 30% of the principal of the
+                                            existing loan</td>
+                                        <td>{{this.assessmentDetails[0].paid_30_percent === '1'?
+                                            'Checked' : '-----'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Percentage of Principal Paid</td>
+                                        <td>{{this.assessmentDetails[0].percentage_of_principal_paid}}</td>
+                                    </tr>
+
+
+                                </table>
+                            </mat-tab>
+
+                            <mat-tab label="Computation of Loan">
+                                <table class="details-table">
+                                    <tr>
+                                        <td>Principal Amount of Loan</td>
+                                        <td>{{this.assessmentDetails[0].principal_loan_amount}}
+                                        </td>
                                     </tr>
                                     <tr>
-                                        <td>Office Tel No.</td>
-                                        <td>{{this.coMakersInformation[0].co_office_tel_number}}</td>
+                                        <td>Principal</td>
+                                        <td>{{this.assessmentDetails[0].principal}}</td>
                                     </tr>
+
                                     <tr>
-                                        <td>Monthy Salary</td>
-                                        <td>{{this.coMakersInformation[0].co_monthly_salary}}</td>
+                                        <td>Interest</td>
+                                        <td>{{this.assessmentDetails[0].interest}}</td>
                                     </tr>
+
                                     <tr>
-                                        <td>Years In Service</td>
-                                        <td>{{this.coMakersInformation[0].co_years_in_service}}</td>
+                                        <td>Net Take Home Pay After Deduction</td>
+                                        <td>{{this.assessmentDetails[0].net_take_home_pay_after_deduction}}</td>
                                     </tr>
+
+                                    <tr>
+                                        <td>Monthly Amortization</td>
+                                        <td>{{this.assessmentDetails[0].monthly_amortization}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Period of Loan</td>
+                                        <td>{{this.assessmentDetails[0].period_of_loan}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Date Processed</td>
+                                        <td>{{this.assessmentDetails[0].date_processed}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Processed By</td>
+                                        <td>{{this.assessmentDetails[0].processed_by}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Reviewed By</td>
+                                        <td>{{this.assessmentDetails[0].reviewed_by}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Remarks</td>
+                                        <td>{{this.assessmentDetails[0].remarks}}</td>
+                                    </tr>
+
                                 </table>
                             </mat-tab>
 

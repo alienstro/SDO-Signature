@@ -131,10 +131,15 @@ export interface Assessment {
     borrowers_has_outstanding_balance: string;
     current_loan_balance: number;
     past_due_loan: number;
+    number_of_years_past_due: number;
+    number_of_months_past_due: number;
     borrowers_take_home_pay: string;
     paid_30_percent: string;
     percentage_of_principal_paid: number;
     principal_loan_amount: number;
+    principal: number;
+    interest: number;
+    net_proceeds: number;
     net_take_home_pay_after_deduction: number;
     monthly_amortization: number;
     period_of_loan: number;

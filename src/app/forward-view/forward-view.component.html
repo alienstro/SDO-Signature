@@ -7,20 +7,23 @@
 
         <div class="search">
             <div class="search">
-                <img class='search-img' src="/magnifying_glass.svg" alt="magnifying_glass">
-                <input type="text" placeholder="Search Employee" class='search-input'>
+                <img class="search-img" src="/magnifying_glass.svg" alt="magnifying_glass" />
+                <input type="text" placeholder="Search Employee" class="search-input" [(ngModel)]="searchKey"
+                    (input)="applyFilter()" />
             </div>
 
             <div class="status-filter">
                 <div class="form-field">
-                    <select required>
-                        <option value="noFilter">Filter Status</option>
-                        <option value="not_endorsed">Not Endorse</option>
-                        <option value="endorse">Endorse</option>
+                    <select [(ngModel)]="filterStatus" (change)="applyFilter()">
+                        <option value="">Filter Status</option>
+                        <option value="Not Endorsed">Not Endorsed</option>
+                        <option value="Endorsed">Endorsed</option>
                     </select>
                 </div>
             </div>
+
         </div>
+
 
         <div class="table">
             <div class="mat-elevation-z8">
@@ -70,8 +73,10 @@
 
                     <!-- Date Submitted Column -->
                     <ng-container matColumnDef="date_submitted">
-                        <th mat-header-cell *matHeaderCellDef> Date Submitted </th>
-                        <td mat-cell *matCellDef="let element"> {{element.date_submitted | date: 'medium'}} </td>
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Date Submitted </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.date_submitted | date: 'medium' }}
+                        </td>
                     </ng-container>
 
                     <!-- Action Column -->
@@ -101,17 +106,20 @@
 
                         <!-- HR -->
                         <ng-container *ngIf="this.roleId === '4'">
-                            <td mat-cell *matCellDef="let element"> {{element.signature_hr ? 'Endorsed' : 'Not Endorsed' }}</td>
+                            <td mat-cell *matCellDef="let element"> {{element.signature_hr ? 'Endorsed' : 'Not Endorsed'
+                                }}</td>
                         </ng-container>
 
                         <!-- ADMIN -->
                         <ng-container *ngIf="this.roleId === '5'">
-                            <td mat-cell *matCellDef="let element"> {{element.signature_admin ? 'Endorsed' : 'Not Endorsed' }}</td>
+                            <td mat-cell *matCellDef="let element"> {{element.signature_admin ? 'Endorsed' : 'Not
+                                Endorsed' }}</td>
                         </ng-container>
 
                         <!-- LEGAL -->
                         <ng-container *ngIf="this.roleId === '6'">
-                            <td mat-cell *matCellDef="let element"> {{element.signature_legal ? 'Endorsed' : 'Not Endorsed' }}</td>
+                            <td mat-cell *matCellDef="let element"> {{element.signature_legal ? 'Endorsed' : 'Not
+                                Endorsed' }}</td>
                         </ng-container>
 
                     </ng-container>

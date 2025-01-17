@@ -26,6 +26,7 @@ import { ForwardViewComponent } from './forward-view/forward-view.component';
 import { AssessViewComponent } from './assess-view/assess-view.component';
 import { EndorseComponent } from './endorse/endorse.component';
 import { UserViewComponent } from './user-view/user-view.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -55,7 +56,8 @@ import { UserViewComponent } from './user-view/user-view.component';
     MatSortModule,
     HttpClientModule,
     MatCheckboxModule,
-    MatTabsModule
+    MatTabsModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
