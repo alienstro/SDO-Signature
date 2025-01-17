@@ -26,7 +26,8 @@ export class EndorseComponent {
     @Inject(MAT_DIALOG_DATA) public data: any,
     private requestService: RequestService,
     private snackbar: MatSnackBar,
-    private tokenService: TokenService
+    private tokenService: TokenService,
+    private applicationService: ApplicationService,
   ) {
     this.application_id = this.data.application_id;
     this.staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken());
@@ -52,6 +53,8 @@ export class EndorseComponent {
       return;
     }
 
+    console.log(this.application_id);
+
     const department_id = this.department_id;
     const staff_id = this.staff_id;
 
@@ -68,7 +71,10 @@ export class EndorseComponent {
       console.log("Department: HR")
       this.requestService.submitSignatureHR(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
+            duration: 3000
+          });
+         this.applicationService.updateSignatureDetails(signatureImage, this.application_id)
           this.dialogRef.close();
         },
         (error) => {
@@ -80,7 +86,9 @@ export class EndorseComponent {
       console.log("Department: Admin")
       this.requestService.submitSignatureAdmin(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
+            duration: 3000
+          });
           this.dialogRef.close();
         },
         (error) => {
@@ -92,7 +100,9 @@ export class EndorseComponent {
       console.log("Department: Legal")
       this.requestService.submitSignatureLegal(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.');
+          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
+            duration: 3000
+          });
           this.dialogRef.close();
         },
         (error) => {

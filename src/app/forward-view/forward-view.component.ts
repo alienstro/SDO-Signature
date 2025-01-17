@@ -1,7 +1,7 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { LoanDetails } from '../interface/interfaces';
+import { LoanDetails, SignatureDetails } from '../interface/interfaces';
 import { MatSort } from '@angular/material/sort';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
@@ -11,6 +11,7 @@ import { AssessViewComponent } from '../assess-view/assess-view.component';
 import { EndorseComponent } from '../endorse/endorse.component';
 import { UserViewComponent } from '../user-view/user-view.component';
 import { Router } from '@angular/router';
+import { TokenService } from '../services/token.service';
 
 @Component({
   selector: 'app-forward-view',
@@ -20,11 +21,18 @@ import { Router } from '@angular/router';
 })
 export class ForwardViewComponent {
   loanDetails: LoanDetails[] = [];
+  signatureDetails: SignatureDetails[] = [];
+  mergedDetails: any[] = [];
+  roleId!: string;
 
   dataSource: MatTableDataSource<LoanDetails> = new MatTableDataSource();
 
-  constructor(public dialog: MatDialog, private applicationService: ApplicationService, private router: Router) {
-
+  constructor(
+    public dialog: MatDialog,
+    private applicationService: ApplicationService,
+    private router: Router,
+    private tokenService: TokenService) {
+    this.roleId = this.tokenService.userRoleToken(this.tokenService.decodeToken());
   }
 
   displayedColumns: string[] = ['loan_details_id', 'last_name', 'first_name', 'middle_name', 'loan_amount', 'type_of_loan', 'purpose', 'date_submitted', 'action', 'status'];
@@ -54,33 +62,30 @@ export class ForwardViewComponent {
   }
 
   updateTableData() {
-    const loanDetails = this.loanDetails.map(loan => ({
-      loan_details_id: loan.loan_details_id,
-      loan_amount: loan.loan_amount,
-      type_of_loan: loan.type_of_loan,
-      term: loan.term,
-      loan_application_number: loan.loan_application_number,
-      purpose: loan.purpose,
-      borrowers_agreement: loan.borrowers_agreement,
-      co_makers_agreement: loan.co_makers_agreement,
-      applicant_id: loan.applicant_id,
-      application_id: loan.application_id,
-      last_name: loan.last_name,
-      first_name: loan.first_name,
-      middle_name: loan.middle_name,
-      date_submitted: loan.date_submitted
-    }))
+    this.mergedDetails = this.loanDetails.map(loan => {
+      const matchingSignature = this.signatureDetails.find(sig => sig.application_id === loan.application_id);
+      return {
+        ...loan,
+        ...matchingSignature
+      };
+    });
 
-    this.dataSource.data = loanDetails
+    this.dataSource.data = this.mergedDetails;
   }
+
 
   ngOnInit(): void {
     this.applicationService.getLoanApplication();
 
     this.applicationService.loanDetails$.subscribe(loan => {
       this.loanDetails = loan;
+      this.updateTableData(); 
+    });
+
+    this.applicationService.signatureDetails$.subscribe(signature => {
+      this.signatureDetails = signature;
       this.updateTableData();
-    })
+    });
   }
 
 

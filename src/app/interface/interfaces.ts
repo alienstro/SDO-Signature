@@ -144,3 +144,15 @@ export interface Assessment {
     remarks: string;
     application_id: number;
 }
+
+export interface SignatureDetails {
+    signature_id: number;
+    application_id: number;
+    staff_id_hr: number;
+    staff_id_admin: number;
+    staff_id_legal: number;
+    signature_hr: string;
+    signature_admin: string;
+    signature_legal: string;
+    date_submitted: Date;
+}

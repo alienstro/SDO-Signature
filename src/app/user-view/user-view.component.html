@@ -14,15 +14,15 @@
                         <table class="profile-table">
                             <tr>
                                 <td>Employee Number</td>
-                                <td>12345</td>
+                                <td>{{ this.loanDetails[0].applicant_id}}</td>
                             </tr>
                             <tr>
                                 <td>Fullname</td>
-                                <td>Robin Prhynz M. Aquino</td>
+                                <td>{{ this.loanDetails[0].first_name}} {{ this.loanDetails[0].last_name}}</td>
                             </tr>
                             <tr>
                                 <td>Designation</td>
-                                <td>Master Teacher</td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td>Contact #</td>
@@ -35,145 +35,370 @@
 
             <div class="details">
                 <mat-tab-group clas="tab">
-                    <mat-tab label="Loan Details">
 
-                        <table class="details-table">
-
-                            <tr>
-                                <td>Application Number</td>
-                                <td>12345</td>
-                            </tr>
-
-                            <tr>
-                                <td>Loan Amount</td>
-                                <td>PHP 9,999,999</td>
-                            </tr>
-
-                            <tr>
-                                <td>Loan Type</td>
-                                <td>Additional</td>
-                            </tr>
-
-                            <tr>
-                                <td>Term</td>
-                                <td>9000 years</td>
-                            </tr>
-
-                            <tr>
-                                <td>Purpose</td>
-                                <td>Educational</td>
-                            </tr>
-
-                        </table>
-
-                    </mat-tab>
-                    <mat-tab label="Borrower's Information">
-                        <table class="details-table">
-                            <tr>
-                                <td>Employee Number</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Employee Name</td>
-                                <td>Robin Prhynz M. Aquino</td>
-                            </tr>
-                            <tr>
-                                <td>Mobile No.</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Address</td>
-                                <td>New York</td>
-                            </tr>
-                            <tr>
-                                <td>Employment Status</td>
-                                <td>Employed</td>
-                            </tr>
-                            <tr>
-                                <td>Date of Birth</td>
-                                <td>09/01/2003</td>
-                            </tr>
-                            <tr>
-                                <td>Age</td>
-                                <td>21</td>
-                            </tr>
-                            <tr>
-                                <td>Office</td>
-                                <td>Olongapo City</td>
-                            </tr>
-                            <tr>
-                                <td>Office Tel No.</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Monthy Salary</td>
-                                <td>PHP 100,000</td>
-                            </tr>
-                            <tr>
-                                <td>Years In Service</td>
-                                <td>9,000 years</td>
-                            </tr>
-                        </table>
-                    </mat-tab>
-                    <mat-tab label="CoWorker's Information">
-                        <table class="details-table">
-                            <tr>
-                                <td>Employee Number</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Employee Name</td>
-                                <td>Robin Prhynz M. Aquino</td>
-                            </tr>
-                            <tr>
-                                <td>Mobile No.</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Address</td>
-                                <td>New York</td>
-                            </tr>
-                            <tr>
-                                <td>Employment Status</td>
-                                <td>Employed</td>
-                            </tr>
-                            <tr>
-                                <td>Date of Birth</td>
-                                <td>09/01/2003</td>
-                            </tr>
-                            <tr>
-                                <td>Age</td>
-                                <td>21</td>
-                            </tr>
-                            <tr>
-                                <td>Office</td>
-                                <td>Olongapo City</td>
-                            </tr>
-                            <tr>
-                                <td>Office Tel No.</td>
-                                <td>12345</td>
-                            </tr>
-                            <tr>
-                                <td>Monthy Salary</td>
-                                <td>PHP 100,000</td>
-                            </tr>
-                            <tr>
-                                <td>Years In Service</td>
-                                <td>9,000 years</td>
-                            </tr>
-                        </table>
-                    </mat-tab>
 
                     <mat-tab label="Loan Application Form">
 
-                        pdf
+                        <mat-tab-group>
+                            <mat-tab label="Loan Details">
+
+                                <table class="details-table">
+
+                                    <tr>
+                                        <td>Application Number</td>
+                                        <td>12345</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Loan Amount</td>
+                                        <td>PHP 9,999,999</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Loan Type</td>
+                                        <td>Additional</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Term</td>
+                                        <td>9000 years</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Purpose</td>
+                                        <td>Educational</td>
+                                    </tr>
+
+                                </table>
+
+                            </mat-tab>
+                            <mat-tab label="Borrower's Information">
+                                <table class="details-table">
+                                    <tr>
+                                        <td>Employee Number</td>
+                                        <td>{{this.borrowersInformation[0].employee_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Name</td>
+                                        <td>{{this.borrowersInformation[0].first_name}}
+                                            {{this.borrowersInformation[0].last_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mobile No.</td>
+                                        <td>{{this.borrowersInformation[0].mobile_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Address</td>
+                                        <td>{{this.borrowersInformation[0].region}},
+                                            {{this.borrowersInformation[0].province}},
+                                            {{this.borrowersInformation[0].street}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employment Status</td>
+                                        <td>{{this.borrowersInformation[0].employment_status}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date of Birth</td>
+                                        <td>{{this.borrowersInformation[0].date_of_birth}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Age</td>
+                                        <td>{{this.borrowersInformation[0].age}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office</td>
+                                        <td>{{this.borrowersInformation[0].office}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office Tel No.</td>
+                                        <td>{{this.borrowersInformation[0].office_tel_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthy Salary</td>
+                                        <td>{{this.borrowersInformation[0].monthly_salary}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Years In Service</td>
+                                        <td>{{this.borrowersInformation[0].years_in_service}}</td>
+                                    </tr>
+                                </table>
+                            </mat-tab>
+                            <mat-tab label="CoWorker's Information">
+                                <table class="details-table">
+                                    <tr>
+                                        <td>Employee Number</td>
+                                        <td>{{this.coMakersInformation[0].co_employee_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Name</td>
+                                        <td>{{this.coMakersInformation[0].co_first_name}}
+                                            {{this.coMakersInformation[0].co_last_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mobile No.</td>
+                                        <td>{{this.coMakersInformation[0].co_mobile_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Address</td>
+                                        <td>{{this.coMakersInformation[0].co_region}},
+                                            {{this.coMakersInformation[0].co_province}},
+                                            {{this.coMakersInformation[0].co_street}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employment Status</td>
+                                        <td>{{this.coMakersInformation[0].co_employment_status}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date of Birth</td>
+                                        <td>{{this.coMakersInformation[0].co_date_of_birth}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Age</td>
+                                        <td>{{this.coMakersInformation[0].co_age}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office</td>
+                                        <td>{{this.coMakersInformation[0].co_office}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office Tel No.</td>
+                                        <td>{{this.coMakersInformation[0].co_office_tel_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthy Salary</td>
+                                        <td>{{this.coMakersInformation[0].co_monthly_salary}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Years In Service</td>
+                                        <td>{{this.coMakersInformation[0].co_years_in_service}}</td>
+                                    </tr>
+                                </table>
+                            </mat-tab>
+
+                            <mat-tab label="Loan Application PDF">
+
+                                pdf
+
+                            </mat-tab>
+                        </mat-tab-group>
 
                     </mat-tab>
 
                     <mat-tab label="Assessment Form">
 
-                        pdf
+                        <mat-tab-group>
+                            <mat-tab label="Documents Submitted">
 
+                                <table class="details-table">
+
+                                    <tr>
+                                        <td>Loan Application Form (LAF)</td>
+                                        <td>{{this.assessmentDetails[0].loan_application_form === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Authorization To Deduct</td>
+                                        <td>{{this.assessmentDetails[0].authorization_to_deduct === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Latest Copy of pay slip</td>
+                                        <td>{{this.assessmentDetails[0].latest_pay_slip === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Photocopy of Deped ID</td>
+                                        <td>{{this.assessmentDetails[0].photocopy_deped_id === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Document showing proof has at least 2 years experience</td>
+                                        <td>{{this.assessmentDetails[0].proof_co_terminus === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    
+                                    <tr>
+                                        <td>Others</td>
+                                        <td>{{this.assessmentDetails[0].others === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    
+                                    <tr>
+                                        <td>Additional Documents for Additional Loans</td>
+
+                                    </tr>
+
+                                    
+                                    <tr>
+                                        <td>Letter of Request</td>
+                                        <td>{{this.assessmentDetails[0].letter_of_request === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Hospitalization/Medical Expenses</td>
+                                        <td>{{this.assessmentDetails[0].hospitalization === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>Medical Abstract/Certicate/Prescription/Diagnosis</td>
+                                        <td>{{this.assessmentDetails[0].medical_abstract === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+
+                                    <tr>
+                                        <td>Barangay/LGU Certificate</td>
+                                        <td>{{this.assessmentDetails[0].barangay === '1'? 'Checked' : 'None'}}</td>
+                                    </tr>
+
+                     
+
+
+                                </table>
+
+                            </mat-tab>
+                            <mat-tab label="Borrower's Information">
+                                <table class="details-table">
+                                    <tr>
+                                        <td>Employee Number</td>
+                                        <td>{{this.borrowersInformation[0].employee_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Name</td>
+                                        <td>{{this.borrowersInformation[0].first_name}}
+                                            {{this.borrowersInformation[0].last_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mobile No.</td>
+                                        <td>{{this.borrowersInformation[0].mobile_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Address</td>
+                                        <td>{{this.borrowersInformation[0].region}},
+                                            {{this.borrowersInformation[0].province}},
+                                            {{this.borrowersInformation[0].street}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employment Status</td>
+                                        <td>{{this.borrowersInformation[0].employment_status}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date of Birth</td>
+                                        <td>{{this.borrowersInformation[0].date_of_birth}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Age</td>
+                                        <td>{{this.borrowersInformation[0].age}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office</td>
+                                        <td>{{this.borrowersInformation[0].office}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office Tel No.</td>
+                                        <td>{{this.borrowersInformation[0].office_tel_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthy Salary</td>
+                                        <td>{{this.borrowersInformation[0].monthly_salary}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Years In Service</td>
+                                        <td>{{this.borrowersInformation[0].years_in_service}}</td>
+                                    </tr>
+                                </table>
+                            </mat-tab>
+                            <mat-tab label="CoWorker's Information">
+                                <table class="details-table">
+                                    <tr>
+                                        <td>Employee Number</td>
+                                        <td>{{this.coMakersInformation[0].co_employee_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employee Name</td>
+                                        <td>{{this.coMakersInformation[0].co_first_name}}
+                                            {{this.coMakersInformation[0].co_last_name}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mobile No.</td>
+                                        <td>{{this.coMakersInformation[0].co_mobile_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Address</td>
+                                        <td>{{this.coMakersInformation[0].co_region}},
+                                            {{this.coMakersInformation[0].co_province}},
+                                            {{this.coMakersInformation[0].co_street}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Employment Status</td>
+                                        <td>{{this.coMakersInformation[0].co_employment_status}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Date of Birth</td>
+                                        <td>{{this.coMakersInformation[0].co_date_of_birth}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Age</td>
+                                        <td>{{this.coMakersInformation[0].co_age}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office</td>
+                                        <td>{{this.coMakersInformation[0].co_office}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office Tel No.</td>
+                                        <td>{{this.coMakersInformation[0].co_office_tel_number}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthy Salary</td>
+                                        <td>{{this.coMakersInformation[0].co_monthly_salary}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Years In Service</td>
+                                        <td>{{this.coMakersInformation[0].co_years_in_service}}</td>
+                                    </tr>
+                                </table>
+                            </mat-tab>
+
+                            <mat-tab label="Assessment Form PDF">
+
+                                pdf
+
+                            </mat-tab>
+                        </mat-tab-group>
+
+                    </mat-tab>
+
+                    <mat-tab label="Uploaded Documents">
+                        <mat-tab-group>
+                            <mat-tab label="Authority To Deduct">
+                                <iframe [src]="transform(url.authorityToDeduct)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="Payslip of Applicant">
+                                <iframe [src]="transform(url.payslipApplicant)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="Payslip of CoMaker">
+                                <iframe [src]="transform(url.payslipComaker)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="Id of Applicant">
+                                <iframe [src]="transform(url.idApplicant)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="Id of CoMaker">
+                                <iframe [src]="transform(url.idComaker)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="CSC Appointment">
+                                <iframe [src]="transform(url.csc)" frameborder="0"></iframe>
+                            </mat-tab>
+
+                            <mat-tab label="Emergency Loan">
+                                <iframe [src]="transform(url.emergency)" frameborder="0"></iframe>
+                            </mat-tab>
+                        </mat-tab-group>
                     </mat-tab>
 
                 </mat-tab-group>
@@ -184,7 +409,7 @@
                     <span>Endorse</span>
                 </button>
             </div>
-       
+
         </div>
 
     </div>
