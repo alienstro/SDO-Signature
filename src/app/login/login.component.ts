@@ -50,7 +50,7 @@ export class LoginComponent implements OnInit {
 
     // console.log(role)
 
-    if (role === '4' || '5' || '6') {
+    if (role === '4' || role === '5' || role === '6') {
       this.router.navigate(['/forward-view']);
     } else {
       this.router.navigate(['/login']);
