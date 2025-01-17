@@ -129,7 +129,7 @@ export class ApplicationService {
 
   /// UPDATE DATA
 
-  updateSignatureDetails(signature: string, application_id: number): void {
+  updateSignatureDetails(signature: string, application_id: number, department_id: string): void {
 
     const currentSignatureDetails = this._signatureDetails.getValue();
 
@@ -139,13 +139,36 @@ export class ApplicationService {
 
     console.log(index);
 
-    if (index !== -1) {
-      currentSignatureDetails[index] = {
-        ...currentSignatureDetails[index], 
-        signature_hr: signature 
-      };
-    } else {
-      console.log("Error Updating Signature Details")
+    if (department_id === '4') {
+      if (index !== -1) {
+        currentSignatureDetails[index] = {
+          ...currentSignatureDetails[index],
+          signature_hr: signature
+        };
+      } else {
+        console.log("Error Updating Signature Details")
+      }
+
+    } else if (department_id === '5') {
+      if (index !== -1) {
+        currentSignatureDetails[index] = {
+          ...currentSignatureDetails[index],
+          signature_admin: signature
+        };
+      } else {
+        console.log("Error Updating Signature Details")
+      }
+
+    } else if (department_id === '6') {
+      if (index !== -1) {
+        currentSignatureDetails[index] = {
+          ...currentSignatureDetails[index],
+          signature_legal: signature
+        };
+      } else {
+        console.log("Error Updating Signature Details")
+      }
+
     }
 
     this._signatureDetails.next([...currentSignatureDetails]);

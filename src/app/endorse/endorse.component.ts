@@ -115,7 +115,7 @@ export class EndorseComponent {
           this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
             duration: 3000
           });
-         this.applicationService.updateSignatureDetails(signatureImage, this.application_id)
+         this.applicationService.updateSignatureDetails(signatureImage, this.application_id, department_id)
           this.dialogRef.close();
           this.router.navigate(['/forward-view']);
         },
