@@ -26,6 +26,18 @@ export interface LoanDetails {
     date_submitted: Date;
 }
 
+export interface Applicant {
+    applicant_id: number;
+    first_name: string;
+    middle_name: string;
+    last_name: string;
+    ext_name: string;
+    email: string;
+    institution_name: string;
+    position_id: number;
+    designation: string;
+}
+
 export interface MergedLoanApplicationDetails {
     loan_details_id: number;
     loan_amount: number;

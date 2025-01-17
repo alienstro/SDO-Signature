@@ -22,11 +22,11 @@
                             </tr>
                             <tr>
                                 <td>Designation</td>
-                                <td></td>
+                                <td>{{this.applicantDetails[0].designation}}</td>
                             </tr>
                             <tr>
                                 <td>Contact #</td>
-                                <td>97000</td>
+                                <td>-----</td>
                             </tr>
                         </table>
                     </div>
@@ -46,27 +46,27 @@
 
                                     <tr>
                                         <td>Application Number</td>
-                                        <td>12345</td>
+                                        <td>{{this.loanDetails[0].application_id}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Loan Amount</td>
-                                        <td>PHP 9,999,999</td>
+                                        <td>PHP {{this.loanDetails[0].loan_amount}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Loan Type</td>
-                                        <td>Additional</td>
+                                        <td>{{this.loanDetails[0].type_of_loan}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Term</td>
-                                        <td>9000 years</td>
+                                        <td>{{this.loanDetails[0].term}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Purpose</td>
-                                        <td>Educational</td>
+                                        <td>{{this.loanDetails[0].purpose}}</td>
                                     </tr>
 
                                 </table>

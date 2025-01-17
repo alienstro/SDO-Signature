@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, forkJoin, Observable } from 'rxjs';
-import { Assessment, BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails, SignatureDetails } from '../interface/interfaces';
+import { Applicant, Assessment, BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails, SignatureDetails } from '../interface/interfaces';
 import { API_URL } from '../constant';
 
 @Injectable({
@@ -77,6 +77,10 @@ export class ApplicationService {
 
   getBorrowersInformationById(applicationId: number): Observable<BorrowersInformation[]> {
     return this.http.get<BorrowersInformation[]>(`${API_URL}/borrowersInformationById/${applicationId}`);
+  }
+
+  getLoanApplicantById(applicantId: number): Observable<Applicant[]> {
+    return this.http.get<Applicant[]>(`${API_URL}/getApplicant/${applicantId}`);
   }
 
   /// GET DATA IN THE STATE

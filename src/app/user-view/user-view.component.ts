@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { EndorseComponent } from '../endorse/endorse.component';
-import { Assessment, BorrowersInformation, CoMakersInformation, LoanDetails } from '../interface/interfaces';
+import { Applicant, Assessment, BorrowersInformation, CoMakersInformation, LoanDetails } from '../interface/interfaces';
 import { MatDialog } from '@angular/material/dialog';
 import { ApplicationService } from '../services/application.service';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -22,6 +22,7 @@ export class UserViewComponent {
   borrowersInformation: BorrowersInformation[] = [{} as BorrowersInformation];
   coMakersInformation: CoMakersInformation[] = [{} as CoMakersInformation];
   assessmentDetails: Assessment[] = [{} as Assessment];
+  applicantDetails: Applicant[] = [{} as Applicant];
 
   constructor(
     private router: Router,
@@ -83,6 +84,10 @@ export class UserViewComponent {
     this.applicationService.getAssessmentDetailsById(this.application_id).subscribe(assessment => {
       this.assessmentDetails = Array.isArray(assessment) ? assessment : [assessment];
       console.log(assessment)
+    })
+
+    this.applicationService.getLoanApplicantById(this.applicant_id).subscribe(applicant => {
+      this.applicantDetails = Array.isArray(applicant) ? applicant : [applicant];
     })
 
     console.log(this.assessmentDetails[0]);
