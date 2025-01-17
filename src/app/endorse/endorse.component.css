@@ -18,6 +18,12 @@
     padding: 1rem 1rem 0 1rem;
 }
 
+.header-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
 .undo {
     display: flex;
     justify-content: center;
@@ -46,7 +52,7 @@
     height: 300px; /* Increase height for more space */
     max-width: 800px; /* Maximum width for larger screens */
     border-radius: 8px;
-    background-color: #f9f9f9;
+    background-color: transparent;
 }
 
 .footer {
@@ -95,3 +101,4 @@ canvas {
     cursor: crosshair;
     height: 9rem;
 }
+

@@ -5,6 +5,7 @@ import { ApplicationService } from '../services/application.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RequestService } from '../services/request.service';
 import { TokenService } from '../services/token.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-endorse',
@@ -15,6 +16,7 @@ import { TokenService } from '../services/token.service';
 })
 export class EndorseComponent {
   @ViewChild('signaturePad', { static: true }) signaturePadElement!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('fileInput', { static: false }) fileInput!: ElementRef<HTMLInputElement>;
   signaturePad!: SignaturePad;
 
   application_id!: number;
@@ -28,6 +30,7 @@ export class EndorseComponent {
     private snackbar: MatSnackBar,
     private tokenService: TokenService,
     private applicationService: ApplicationService,
+    private router: Router,
   ) {
     this.application_id = this.data.application_id;
     this.staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken());
@@ -45,6 +48,44 @@ export class EndorseComponent {
 
   clearSignature(): void {
     this.signaturePad.clear();
+  }
+
+  uploadSignature(): void {
+    this.signaturePad.clear();
+  }
+
+  triggerFileInput(): void {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      const reader = new FileReader();
+
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        const imageDataUrl = e.target?.result as string;
+        this.loadImageToSignaturePad(imageDataUrl);
+      };
+
+      reader.readAsDataURL(file);
+    }
+  }
+
+  loadImageToSignaturePad(imageDataUrl: string): void {
+    const canvas = this.signaturePadElement.nativeElement;
+    const ctx = canvas.getContext('2d');
+
+    if (ctx) {
+      const image = new Image();
+      image.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        this.signaturePad.fromDataURL(canvas.toDataURL());
+      };
+      image.src = imageDataUrl;
+    }
   }
 
   confirm(): void {
@@ -76,6 +117,7 @@ export class EndorseComponent {
           });
          this.applicationService.updateSignatureDetails(signatureImage, this.application_id)
           this.dialogRef.close();
+          this.router.navigate(['/forward-view']);
         },
         (error) => {
           console.error('Error uploading signature:', error);
@@ -90,6 +132,7 @@ export class EndorseComponent {
             duration: 3000
           });
           this.dialogRef.close();
+          this.router.navigate(['/forward-view']);
         },
         (error) => {
           console.error('Error uploading signature:', error);
@@ -104,6 +147,7 @@ export class EndorseComponent {
             duration: 3000
           });
           this.dialogRef.close();
+          this.router.navigate(['/forward-view']);
         },
         (error) => {
           console.error('Error uploading signature:', error);
