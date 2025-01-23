@@ -11,6 +11,7 @@
   padding-top: 2rem;
   padding-bottom: 2rem;
   gap: 2rem;
+  height: 90%;
 }
 
 .top {
@@ -90,4 +91,22 @@ button:hover {
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
+}
+
+.button-action {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  border: none;
+  background-color: #003b68;
+  color: white;
+  padding: 0.6rem 1.5rem 0.6rem 1.5rem;
+  border-radius: 5px;
+  transition: 0.2s ease;
+  gap: 0.3rem;
+}
+
+.button-action:hover {
+    cursor: pointer;
+    background-color: #004e89;
 }
