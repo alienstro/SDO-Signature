@@ -5,13 +5,23 @@
 
 .main-content {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   flex-direction: column;
   padding-top: 2rem;
   padding-bottom: 2rem;
   gap: 2rem;
 }
+
+.top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding-bottom: 2rem;
+  gap: 2rem;
+}
+
 
 .profile {
   display: flex;

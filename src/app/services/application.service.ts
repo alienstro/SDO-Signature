@@ -46,7 +46,7 @@ export class ApplicationService {
   }
 
   getLoanDetails(): Observable<LoanDetails[]> {
-    return this.http.get<LoanDetails[]>(`${API_URL}/loanDetails`);
+    return this.http.get<LoanDetails[]>(`${API_URL}/loanDetailsSignature`);
   }
 
   getCoMakersInformation(): Observable<CoMakersInformation[]> {
