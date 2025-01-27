@@ -3,11 +3,13 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, forkJoin, Observable } from 'rxjs';
 import { Applicant, Assessment, BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails, SignatureDetails } from '../interface/interfaces';
 import { API_URL } from '../constant';
+import { TokenService } from './token.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApplicationService {
+  departmentId!: string;
 
   private _loanApplication = new BehaviorSubject<LoanApplication[]>([]);
   private _loanDetails = new BehaviorSubject<LoanDetails[]>([]);
@@ -25,9 +27,10 @@ export class ApplicationService {
   assessmentForm$ = this._assessmentForm.asObservable();
   signatureDetails$ = this._signatureDetails.asObservable();
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient, private tokenService: TokenService) {
+    this.departmentId = this.tokenService.userRoleToken(this.tokenService.decodeToken());
     forkJoin({
-      loanDetails: this.getLoanDetails(),
+      loanDetails: this.getLoanDetails(this.departmentId),
       signatureDetails: this.getSignatureDetails()
     }).subscribe(({ loanDetails, signatureDetails }) => {
       this._loanDetails.next(loanDetails);
@@ -45,8 +48,8 @@ export class ApplicationService {
     return this.http.get<Assessment[]>(`${API_URL}/getAssessmentDetails`);
   }
 
-  getLoanDetails(): Observable<LoanDetails[]> {
-    return this.http.get<LoanDetails[]>(`${API_URL}/loanDetailsSignature`);
+  getLoanDetails(departmentId: string): Observable<LoanDetails[]> {
+    return this.http.get<LoanDetails[]>(`${API_URL}/getLoanDetailsSignature/${departmentId}`);
   }
 
   getCoMakersInformation(): Observable<CoMakersInformation[]> {
