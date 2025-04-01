@@ -144,7 +144,9 @@ export class ApplicationService {
 
     console.log(index);
 
-    if (department_id === '4') {
+    const departmentId = parseInt(department_id)
+
+    if (departmentId === 4) {
       if (index !== -1) {
         currentSignatureDetails[index] = {
           ...currentSignatureDetails[index],
@@ -154,7 +156,7 @@ export class ApplicationService {
         console.log("Error Updating Signature Details")
       }
 
-    } else if (department_id === '5') {
+    } else if (departmentId === 5) {
       if (index !== -1) {
         currentSignatureDetails[index] = {
           ...currentSignatureDetails[index],
@@ -164,7 +166,7 @@ export class ApplicationService {
         console.log("Error Updating Signature Details")
       }
 
-    } else if (department_id === '6') {
+    } else if (departmentId === 6) {
       if (index !== -1) {
         currentSignatureDetails[index] = {
           ...currentSignatureDetails[index],

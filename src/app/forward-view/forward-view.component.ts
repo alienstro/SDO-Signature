@@ -21,7 +21,7 @@ export class ForwardViewComponent implements OnInit {
   loanDetails: LoanDetails[] = [];
   signatureDetails: SignatureDetails[] = [];
   mergedDetails: any[] = [];
-  roleId!: string;
+  roleId!: any;
 
   dataSource: MatTableDataSource<any> = new MatTableDataSource();
 
