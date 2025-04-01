@@ -38,52 +38,54 @@ export class ApplicationService {
     });
   }
 
+  private readonly API_URL = `${API_URL}/loanApplication`
+
   /// GET BY URL
 
   getLoanApplication(): Observable<LoanApplication[]> {
-    return this.http.get<LoanApplication[]>(`${API_URL}/loanApplication`);
+    return this.http.get<LoanApplication[]>(`${this.API_URL}/loanApplication`);
   }
 
   getAssessmentDetails(): Observable<Assessment[]> {
-    return this.http.get<Assessment[]>(`${API_URL}/getAssessmentDetails`);
+    return this.http.get<Assessment[]>(`${this.API_URL}/getAssessmentDetails`);
   }
 
   getLoanDetails(departmentId: string): Observable<LoanDetails[]> {
-    return this.http.get<LoanDetails[]>(`${API_URL}/getLoanDetailsSignature/${departmentId}`);
+    return this.http.get<LoanDetails[]>(`${this.API_URL}/getLoanDetailsSignature/${departmentId}`);
   }
 
   getCoMakersInformation(): Observable<CoMakersInformation[]> {
-    return this.http.get<CoMakersInformation[]>(`${API_URL}/coMakersInformation`);
+    return this.http.get<CoMakersInformation[]>(`${this.API_URL}/coMakersInformation`);
   }
 
   getBorrowersInformation(): Observable<BorrowersInformation[]> {
-    return this.http.get<BorrowersInformation[]>(`${API_URL}/borrowersInformation`);
+    return this.http.get<BorrowersInformation[]>(`${this.API_URL}/borrowersInformation`);
   }
 
   getMergedLoanApplicationDetails(): Observable<MergedLoanApplicationDetails[]> {
-    return this.http.get<MergedLoanApplicationDetails[]>(`${API_URL}/mergedLoanApplicationDetails`);
+    return this.http.get<MergedLoanApplicationDetails[]>(`${this.API_URL}/mergedLoanApplicationDetails`);
   }
 
   getSignatureDetails(): Observable<SignatureDetails[]> {
-    return this.http.get<SignatureDetails[]>(`${API_URL}/getSignatureDetails`);
+    return this.http.get<SignatureDetails[]>(`${this.API_URL}/getSignatureDetails`);
   }
 
   /// GET DATA BY ID
 
   getAssessmentDetailsById(applicationId: number): Observable<Assessment[]> {
-    return this.http.get<Assessment[]>(`${API_URL}/getAssessmentDetailsById/${applicationId}`);
+    return this.http.get<Assessment[]>(`${this.API_URL}/getAssessmentDetailsById/${applicationId}`);
   }
 
   getCoMakersInformationById(applicationId: number): Observable<CoMakersInformation[]> {
-    return this.http.get<CoMakersInformation[]>(`${API_URL}/coMakersInformationById/${applicationId}`);
+    return this.http.get<CoMakersInformation[]>(`${this.API_URL}/coMakersInformationById/${applicationId}`);
   }
 
   getBorrowersInformationById(applicationId: number): Observable<BorrowersInformation[]> {
-    return this.http.get<BorrowersInformation[]>(`${API_URL}/borrowersInformationById/${applicationId}`);
+    return this.http.get<BorrowersInformation[]>(`${this.API_URL}/borrowersInformationById/${applicationId}`);
   }
 
   getLoanApplicantById(applicantId: number): Observable<Applicant[]> {
-    return this.http.get<Applicant[]>(`${API_URL}/getApplicant/${applicantId}`);
+    return this.http.get<Applicant[]>(`${this.API_URL}/getApplicant/${applicantId}`);
   }
 
   /// GET DATA IN THE STATE

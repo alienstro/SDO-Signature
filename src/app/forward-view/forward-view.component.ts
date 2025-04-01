@@ -92,6 +92,8 @@ export class ForwardViewComponent implements OnInit {
   }
 
   updateTableData(): void {
+    console.log(this.loanDetails);
+
     this.mergedDetails = this.loanDetails.map((loan) => {
       const matchingSignature = this.signatureDetails.find(
         (sig) => sig.application_id === loan.application_id

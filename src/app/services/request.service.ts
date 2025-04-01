@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { API_URL } from '../env';
+import { API_URL } from '../constant';
 interface LoginResponse {
   token: string
 }
@@ -29,15 +29,15 @@ export class RequestService {
   // }
 
   submitSignatureHR(data: any): Observable<any> {
-    return this.http.post(`${API_URL}` + `submitSignatureHR`, data);
+    return this.http.post(`${API_URL}/loanApplication/submitSignatureHR`, data);
   }
 
   submitSignatureAdmin(data: any): Observable<any> {
-    return this.http.post(`${API_URL}` + `submitSignatureAdmin`, data);
+    return this.http.post(`${API_URL}/loanApplication/submitSignatureAdmin`, data);
   }
 
   submitSignatureLegal(data: any): Observable<any> {
-    return this.http.post(`${API_URL}` + `submitSignatureLegal`, data);
+    return this.http.post(`${API_URL}/loanApplication/submitSignatureLegal`, data);
   }
 
   // addLoanApplication(data: any): Observable<any> {

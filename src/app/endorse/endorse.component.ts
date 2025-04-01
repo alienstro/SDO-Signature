@@ -90,7 +90,9 @@ export class EndorseComponent {
 
   confirm(): void {
     if (this.signaturePad.isEmpty()) {
-      this.snackbar.open('Please provide a signature before confirming.');
+      this.snackbar.open('Please provide a signature before confirming.', 'Close', {   duration: 3000 }
+      
+      );
       return;
     }
 
@@ -108,7 +110,9 @@ export class EndorseComponent {
       application_id: this.application_id
     }
 
-    if (department_id === "4") {
+    const departmentId = parseInt(department_id)
+
+    if (departmentId === 4) {
       console.log("Department: HR")
       this.requestService.submitSignatureHR(data).subscribe(
         (response) => {
@@ -124,7 +128,7 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
-    } else if (department_id === "5") {
+    } else if (departmentId === 5) {
       console.log("Department: Admin")
       this.requestService.submitSignatureAdmin(data).subscribe(
         (response) => {
@@ -139,7 +143,7 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
-    } else {
+    } else if (departmentId === 6){
       console.log("Department: Legal")
       this.requestService.submitSignatureLegal(data).subscribe(
         (response) => {
@@ -154,6 +158,8 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
+    } else {
+       console.error("No Department Id");
     }
   }
 
