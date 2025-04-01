@@ -193,38 +193,38 @@
 
                                     <tr>
                                         <td>Loan Application Form (LAF)</td>
-                                        <td>{{this.assessmentDetails[0].loan_application_form === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].loan_application_form === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Authorization To Deduct</td>
-                                        <td>{{this.assessmentDetails[0].authorization_to_deduct === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].authorization_to_deduct === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Latest Copy of pay slip</td>
-                                        <td>{{this.assessmentDetails[0].latest_pay_slip === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].latest_pay_slip === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
 
                                     <tr>
                                         <td>Photocopy of Deped ID</td>
-                                        <td>{{this.assessmentDetails[0].photocopy_deped_id === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].photocopy_deped_id === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                     </tr>
 
                                     <tr>
                                         <td>Document showing proof has at least 2 years experience</td>
-                                        <td>{{this.assessmentDetails[0].proof_co_terminus === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].proof_co_terminus === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
 
 
                                     <tr>
                                         <td>Others</td>
-                                        <td>{{this.assessmentDetails[0].others === '1'? 'Checked' : '-----'}}</td>
+                                        <td>{{this.assessmentDetails[0].others === 'Yes'? 'Checked' : '-----'}}</td>
                                     </tr>
 
 
@@ -236,27 +236,27 @@
 
                                     <tr>
                                         <td>Letter of Request</td>
-                                        <td>{{this.assessmentDetails[0].letter_of_request === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].letter_of_request === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
 
                                     <tr>
                                         <td>Hospitalization/Medical Expenses</td>
-                                        <td>{{this.assessmentDetails[0].hospitalization === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].hospitalization === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
 
 
                                     <tr>
                                         <td>Medical Abstract/Certicate/Prescription/Diagnosis</td>
-                                        <td>{{this.assessmentDetails[0].medical_abstract === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].medical_abstract === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
 
 
                                     <tr>
                                         <td>Barangay/LGU Certificate</td>
-                                        <td>{{this.assessmentDetails[0].barangay === '1'? 'Checked' : '-----'}}</td>
+                                        <td>{{this.assessmentDetails[0].barangay === 'Yes'? 'Checked' : '-----'}}</td>
                                     </tr>
 
 
@@ -269,17 +269,17 @@
                                 <table class="details-table">
                                     <tr>
                                         <td>Signed and completely filled out LAF</td>
-                                        <td>{{this.assessmentDetails[0].signed_filled_laf === '1'? 'Checked' : '-----'}}
+                                        <td>{{this.assessmentDetails[0].signed_filled_laf === 'Yes'? 'Checked' : '-----'}}
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>Complete supporting documents for type of loan</td>
-                                        <td>{{this.assessmentDetails[0].complete_supporting_documents === '1'? 'Checked'
+                                        <td>{{this.assessmentDetails[0].complete_supporting_documents === 'Yes'? 'Checked'
                                             : '-----'}}</td>
                                     </tr>
                                     <tr>
                                         <td>Signature on LAF are by authorized signatories</td>
-                                        <td>{{this.assessmentDetails[0].authorized_signature_laf === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].authorized_signature_laf === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                     </tr>
 
@@ -290,20 +290,20 @@
                                     <tr>
                                         <td>Borrower will not reach the mandatory age retirement on or before the
                                             maturity of his/her loan</td>
-                                        <td>{{this.assessmentDetails[0].borrower_reaches_retirement === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].borrower_reaches_retirement === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                         <td>{{this.assessmentDetails[0].borrowers_age}}</td>
                                     </tr>
                                     <tr>
                                         <td>Co-Maker will not reach the mandatory age retirement on or before the
                                             maturity of his/her loan</td>
-                                        <td>{{this.assessmentDetails[0].comakers_reaches_retirement === '1'? 'Checked' :
+                                        <td>{{this.assessmentDetails[0].comakers_reaches_retirement === 'Yes'? 'Checked' :
                                             '-----'}}</td>
                                         <td>{{this.assessmentDetails[0].comakers_age}}</td>
                                     </tr>
                                     <tr>
                                         <td>Borrower has Outstanding PF Loan Balance</td>
-                                        <td>{{this.assessmentDetails[0].borrowers_has_outstanding_balance === '1'?
+                                        <td>{{this.assessmentDetails[0].borrowers_has_outstanding_balance === 'Yes'?
                                             'Checked' : '-----'}}</td>
                                     </tr>
                                     <tr>
@@ -327,13 +327,13 @@
                                         <td>Borrower's NET Take-Home Pay after deduction of monthly amortization of the
                                             loan being applied for is equal to or higher than the required threshold for
                                             the current year</td>
-                                        <td>{{this.assessmentDetails[0].borrowers_take_home_pay === '1'?
+                                        <td>{{this.assessmentDetails[0].borrowers_take_home_pay === 'Yes'?
                                             'Checked' : '-----'}}</td>
                                     </tr>
                                     <tr>
                                         <td>For Renewal of loans: Borrower has paid at least 30% of the principal of the
                                             existing loan</td>
-                                        <td>{{this.assessmentDetails[0].paid_30_percent === '1'?
+                                        <td>{{this.assessmentDetails[0].paid_30_percent === 'Yes'?
                                             'Checked' : '-----'}}</td>
                                     </tr>
 
