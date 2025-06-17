@@ -12,11 +12,13 @@ import { Router } from '@angular/router';
   standalone: true,
 
   templateUrl: './endorse.component.html',
-  styleUrl: './endorse.component.css'
+  styleUrl: './endorse.component.css',
 })
 export class EndorseComponent {
-  @ViewChild('signaturePad', { static: true }) signaturePadElement!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('fileInput', { static: false }) fileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('signaturePad', { static: true })
+  signaturePadElement!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('fileInput', { static: false })
+  fileInput!: ElementRef<HTMLInputElement>;
   signaturePad!: SignaturePad;
 
   application_id!: number;
@@ -30,11 +32,15 @@ export class EndorseComponent {
     private snackbar: MatSnackBar,
     private tokenService: TokenService,
     private applicationService: ApplicationService,
-    private router: Router,
+    private router: Router
   ) {
     this.application_id = this.data.application_id;
-    this.staff_id = this.tokenService.userIDToken(this.tokenService.decodeToken());
-    this.department_id = this.tokenService.userRoleToken(this.tokenService.decodeToken());
+    this.staff_id = this.tokenService.userIDToken(
+      this.tokenService.decodeToken()
+    );
+    this.department_id = this.tokenService.userRoleToken(
+      this.tokenService.decodeToken()
+    );
   }
 
   ngAfterViewInit(): void {
@@ -90,8 +96,10 @@ export class EndorseComponent {
 
   confirm(): void {
     if (this.signaturePad.isEmpty()) {
-      this.snackbar.open('Please provide a signature before confirming.', 'Close', {   duration: 3000 }
-      
+      this.snackbar.open(
+        'Please provide a signature before confirming.',
+        'Close',
+        { duration: 3000 }
       );
       return;
     }
@@ -107,19 +115,27 @@ export class EndorseComponent {
       signature: signatureImage,
       department_id: department_id,
       staff_id: staff_id,
-      application_id: this.application_id
-    }
+      application_id: this.application_id,
+    };
 
-    const departmentId = parseInt(department_id)
+    const departmentId = parseInt(department_id);
 
     if (departmentId === 4) {
-      console.log("Department: HR")
+      console.log('Department: HR');
       this.requestService.submitSignatureHR(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
-            duration: 3000
-          });
-         this.applicationService.updateSignatureDetails(signatureImage, this.application_id, department_id)
+          this.snackbar.open(
+            'Signature confirmed and uploaded successfully.',
+            '',
+            {
+              duration: 3000,
+            }
+          );
+          this.applicationService.updateSignatureDetails(
+            signatureImage,
+            this.application_id,
+            department_id
+          );
           this.dialogRef.close();
           this.router.navigate(['/forward-view']);
         },
@@ -129,12 +145,21 @@ export class EndorseComponent {
         }
       );
     } else if (departmentId === 5) {
-      console.log("Department: Admin")
+      console.log('Department: Admin');
       this.requestService.submitSignatureAdmin(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
-            duration: 3000
-          });
+          this.snackbar.open(
+            'Signature confirmed and uploaded successfully.',
+            '',
+            {
+              duration: 3000,
+            }
+          );
+          this.applicationService.updateSignatureDetails(
+            signatureImage,
+            this.application_id,
+            department_id
+          );
           this.dialogRef.close();
           this.router.navigate(['/forward-view']);
         },
@@ -143,13 +168,22 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
-    } else if (departmentId === 6){
-      console.log("Department: Legal")
+    } else if (departmentId === 6) {
+      console.log('Department: Legal');
       this.requestService.submitSignatureLegal(data).subscribe(
         (response) => {
-          this.snackbar.open('Signature confirmed and uploaded successfully.', '', {
-            duration: 3000
-          });
+          this.snackbar.open(
+            'Signature confirmed and uploaded successfully.',
+            '',
+            {
+              duration: 3000,
+            }
+          );
+          this.applicationService.updateSignatureDetails(
+            signatureImage,
+            this.application_id,
+            department_id
+          );
           this.dialogRef.close();
           this.router.navigate(['/forward-view']);
         },
@@ -159,7 +193,7 @@ export class EndorseComponent {
         }
       );
     } else {
-       console.error("No Department Id");
+      console.error('No Department Id');
     }
   }
 
@@ -190,4 +224,3 @@ export class EndorseComponent {
   //     });
   // }
 }
-
