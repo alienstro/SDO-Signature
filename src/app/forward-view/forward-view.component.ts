@@ -105,34 +105,62 @@ export class ForwardViewComponent implements OnInit {
     });
 
     this.dataSource.data = this.mergedDetails;
+    console.log('Merged Details:', this.mergedDetails);
   }
 
   applyFilter(): void {
     const searchValue = this.searchKey.trim().toLowerCase();
     this.dataSource.filterPredicate = (data: any, filter: string) => {
-      const status = this.roleId === '4' ? data.signature_hr :
-        this.roleId === '5' ? data.signature_admin :
-          this.roleId === '6' ? data.signature_legal : 'Pending';
+      // If status is Rejected, always return 'Rejected'
+      let status: string;
+      if (data.status === 'Rejected') {
+        status = 'Rejected';
+      } else if (this.roleId === '4') {
+        status = data.signature_hr ? 'Endorsed' : 'Not Endorsed';
+      } else if (this.roleId === '5') {
+        status = data.signature_admin ? 'Endorsed' : 'Not Endorsed';
+      } else if (this.roleId === '6') {
+        status = data.signature_legal ? 'Endorsed' : 'Not Endorsed';
+      } else {
+        status = 'Pending';
+      }
+
       return (
         (data.last_name.toLowerCase().includes(searchValue) ||
           data.first_name.toLowerCase().includes(searchValue)) &&
-        (!this.filterStatus || (status ? 'Endorsed' : 'Not Endorsed') === this.filterStatus)
+        (!this.filterStatus || status === this.filterStatus)
       );
     };
     this.dataSource.filter = searchValue + this.filterStatus;
   }
 
   ngOnInit(): void {
-    this.applicationService.getLoanApplication();
+    console.log('department id: ', this.roleId);
 
-    this.applicationService.loanDetails$.subscribe((loan) => {
-      this.loanDetails = loan;
-      this.updateTableData();
+    this.applicationService.getSignatureDetails().subscribe({
+      next: (data) => {
+        this.signatureDetails = data;
+        this.updateTableData();
+      },
+      error: (error) => console.error('Error Signature Details:', error),
     });
 
-    this.applicationService.signatureDetails$.subscribe((signature) => {
-      this.signatureDetails = signature;
-      this.updateTableData();
+    this.applicationService.getLoanDetails(this.roleId).subscribe({
+      next: (data) => {
+        this.loanDetails = data;
+        this.updateTableData();
+      },
+      error: (error) => console.error('Error Loan Details:', error),
     });
+
+    // this.applicationService.loanDetails$.subscribe((loan) => {
+    //   this.loanDetails = loan;
+    //   this.updateTableData();
+    // });
+
+    // this.applicationService.signatureDetails$.subscribe((signature) => {
+    //   this.signatureDetails = signature;
+    //   this.updateTableData();
+    // });
   }
 }

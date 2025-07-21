@@ -11,6 +11,7 @@ import { TokenService } from './token.service';
 export class ApplicationService {
   departmentId!: string;
 
+
   private _loanApplication = new BehaviorSubject<LoanApplication[]>([]);
   private _loanDetails = new BehaviorSubject<LoanDetails[]>([]);
   private _coMakersInformation = new BehaviorSubject<CoMakersInformation[]>([]);
@@ -29,13 +30,13 @@ export class ApplicationService {
 
   constructor(private http: HttpClient, private tokenService: TokenService) {
     this.departmentId = this.tokenService.userRoleToken(this.tokenService.decodeToken());
-    forkJoin({
-      loanDetails: this.getLoanDetails(this.departmentId),
-      signatureDetails: this.getSignatureDetails()
-    }).subscribe(({ loanDetails, signatureDetails }) => {
-      this._loanDetails.next(loanDetails);
-      this._signatureDetails.next(signatureDetails);
-    });
+    // forkJoin({
+    //   loanDetails: this.getLoanDetails(this.departmentId),
+    //   signatureDetails: this.getSignatureDetails()
+    // }).subscribe(({ loanDetails, signatureDetails }) => {
+    //   this._loanDetails.next(loanDetails);
+    //   this._signatureDetails.next(signatureDetails);
+    // });
   }
 
   private readonly API_URL = `${API_URL}/loanApplication`

@@ -27,6 +27,7 @@ import { AssessViewComponent } from './assess-view/assess-view.component';
 import { EndorseComponent } from './endorse/endorse.component';
 import { UserViewComponent } from './user-view/user-view.component';
 import { FormsModule } from '@angular/forms';
+import { RejectDialogComponent } from './reject-dialog/reject-dialog.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { FormsModule } from '@angular/forms';
     ForwardViewComponent,
     AssessViewComponent,
     UserViewComponent,
+    RejectDialogComponent,
   ],
   imports: [
     BrowserModule,

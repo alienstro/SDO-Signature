@@ -136,6 +136,7 @@
   border-radius: 5px;
   transition: 0.2s ease;
   gap: 0.3rem;
+  margin-left: 1rem;
 }
 
 .button-action:hover {
