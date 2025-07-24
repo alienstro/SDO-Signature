@@ -30,10 +30,6 @@
                 <td>Designation</td>
                 <td>{{ this.applicantDetails[0].designation }}</td>
               </tr>
-              <tr>
-                <td>Contact #</td>
-                <td>-----</td>
-              </tr>
             </table>
           </div>
         </div>
@@ -196,41 +192,45 @@
                     <tr>
                       <td>Loan Application Form (LAF)</td>
                       <td>
-                        {{
-                          assessmentDetails[0].loan_application_form === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].loan_application_form === 'Yes'; else dashLAF"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashLAF><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Authorization To Deduct</td>
                       <td>
-                        {{
-                          assessmentDetails[0].authorization_to_deduct === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].authorization_to_deduct === 'Yes'; else dashAuth"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashAuth><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Latest Copy of pay slip</td>
                       <td>
-                        {{
-                          assessmentDetails[0].latest_pay_slip === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].latest_pay_slip === 'Yes'; else dashPayslip"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashPayslip><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Photocopy of Deped ID</td>
                       <td>
-                        {{
-                          assessmentDetails[0].photocopy_deped_id === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].photocopy_deped_id === 'Yes'; else dashDepedID"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashDepedID><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
@@ -238,65 +238,73 @@
                         Document showing proof has at least 2 years experience
                       </td>
                       <td>
-                        {{
-                          assessmentDetails[0].proof_co_terminus === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].proof_co_terminus === 'Yes'; else dashProof"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashProof><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Others</td>
                       <td>
-                        {{
-                          assessmentDetails[0].others === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].others === 'Yes'; else dashOthers"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashOthers><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Additional Documents for Additional Loans</td>
-                      <td>-----</td>
+                      <td>
+                        <mat-icon>close</mat-icon>
+                      </td>
                     </tr>
                     <tr>
                       <td>Letter of Request</td>
                       <td>
-                        {{
-                          assessmentDetails[0].letter_of_request === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].letter_of_request === 'Yes'; else dashLetter"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashLetter><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Hospitalization/Medical Expenses</td>
                       <td>
-                        {{
-                          assessmentDetails[0].hospitalization === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].hospitalization === 'Yes'; else dashHospital"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashHospital><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Medical Abstract/Certicate/Prescription/Diagnosis</td>
                       <td>
-                        {{
-                          assessmentDetails[0].medical_abstract === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].medical_abstract === 'Yes'; else dashMedical"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashMedical><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Barangay/LGU Certificate</td>
                       <td>
-                        {{
-                          assessmentDetails[0].barangay === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].barangay === 'Yes'; else dashBarangay"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashBarangay><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                   </table>
@@ -307,33 +315,34 @@
                     <tr>
                       <td>Signed and completely filled out LAF</td>
                       <td>
-                        {{
-                          assessmentDetails[0].signed_filled_laf === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].signed_filled_laf === 'Yes'; else dashSignedLAF"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashSignedLAF><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Complete supporting documents for type of loan</td>
                       <td>
-                        {{
-                          assessmentDetails[0].complete_supporting_documents ===
-                          "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].complete_supporting_documents === 'Yes'; else dashSupporting"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashSupporting><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Signature on LAF are by authorized signatories</td>
                       <td>
-                        {{
-                          assessmentDetails[0].authorized_signature_laf ===
-                          "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].authorized_signature_laf === 'Yes'; else dashSignature"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashSignature><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                   </table>
@@ -347,12 +356,12 @@
                         maturity
                       </td>
                       <td>
-                        {{
-                          assessmentDetails[0].borrower_reaches_retirement ===
-                          "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].borrower_reaches_retirement === 'Yes'; else dashBorrowerRetirement"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashBorrowerRetirement><mat-icon>close</mat-icon></ng-template>
                       </td>
                       <td>{{ assessmentDetails[0].borrowers_age }}</td>
                     </tr>
@@ -362,26 +371,27 @@
                         maturity
                       </td>
                       <td>
-                        {{
-                          assessmentDetails[0].comakers_reaches_retirement ===
-                          "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].comakers_reaches_retirement === 'Yes'; else dashCoMakerRetirement"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashCoMakerRetirement><mat-icon>close</mat-icon></ng-template>
                       </td>
                       <td>{{ assessmentDetails[0].comakers_age }}</td>
                     </tr>
                     <tr>
                       <td>Borrower has Outstanding PF Loan Balance</td>
                       <td>
-                        {{
-                          assessmentDetails[0]
-                            .borrowers_has_outstanding_balance === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].borrowers_has_outstanding_balance === 'Yes'; else dashOutstanding"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashOutstanding><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
+                    <!-- The rest of the fields can remain as text if not Yes/No -->
                     <tr>
                       <td>Current Loan Balance</td>
                       <td>{{ assessmentDetails[0].current_loan_balance }}</td>
@@ -392,43 +402,37 @@
                     </tr>
                     <tr>
                       <td>No. of Years past-due</td>
-                      <td>
-                        {{ assessmentDetails[0].number_of_years_past_due }}
-                      </td>
+                      <td>{{ assessmentDetails[0].number_of_years_past_due }}</td>
                     </tr>
                     <tr>
                       <td>No. of Months past-due</td>
-                      <td>
-                        {{ assessmentDetails[0].number_of_months_past_due }}
-                      </td>
+                      <td>{{ assessmentDetails[0].number_of_months_past_due }}</td>
                     </tr>
                     <tr>
                       <td>NET Take-Home Pay meets required threshold</td>
                       <td>
-                        {{
-                          assessmentDetails[0].borrowers_take_home_pay === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].borrowers_take_home_pay === 'Yes'; else dashTakeHome"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashTakeHome><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
+                      <td>Borrower paid at least 30% of principal (for renewals)</td>
                       <td>
-                        Borrower paid at least 30% of principal (for renewals)
-                      </td>
-                      <td>
-                        {{
-                          assessmentDetails[0].paid_30_percent === "Yes"
-                            ? "Checked"
-                            : "-----"
-                        }}
+                        <ng-container
+                          *ngIf="assessmentDetails[0].paid_30_percent === 'Yes'; else dashPaid30"
+                        >
+                          <mat-icon>check_box</mat-icon>
+                        </ng-container>
+                        <ng-template #dashPaid30><mat-icon>close</mat-icon></ng-template>
                       </td>
                     </tr>
                     <tr>
                       <td>Percentage of Principal Paid</td>
-                      <td>
-                        {{ assessmentDetails[0].percentage_of_principal_paid }}
-                      </td>
+                      <td>{{ assessmentDetails[0].percentage_of_principal_paid }}</td>
                     </tr>
                   </table>
 
@@ -462,18 +466,6 @@
                     <tr>
                       <td>Period of Loan</td>
                       <td>{{ assessmentDetails[0].period_of_loan }}</td>
-                    </tr>
-                    <tr>
-                      <td>Date Processed</td>
-                      <td>{{ assessmentDetails[0].date_processed }}</td>
-                    </tr>
-                    <tr>
-                      <td>Processed By</td>
-                      <td>{{ assessmentDetails[0].processed_by }}</td>
-                    </tr>
-                    <tr>
-                      <td>Reviewed By</td>
-                      <td>{{ assessmentDetails[0].reviewed_by }}</td>
                     </tr>
                     <tr>
                       <td>Remarks</td>

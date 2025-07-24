@@ -120,7 +120,7 @@ export class EndorseComponent {
 
     const departmentId = parseInt(department_id);
 
-    if (departmentId === 4) {
+    if (departmentId === 2) {
       console.log('Department: HR');
       this.requestService.submitSignatureHR(data).subscribe(
         (response) => {
@@ -144,7 +144,7 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
-    } else if (departmentId === 5) {
+    } else if (departmentId === 3) {
       console.log('Department: Admin');
       this.requestService.submitSignatureAdmin(data).subscribe(
         (response) => {
@@ -168,7 +168,7 @@ export class EndorseComponent {
           this.snackbar.open('Failed to upload signature.');
         }
       );
-    } else if (departmentId === 6) {
+    } else if (departmentId === 4) {
       console.log('Department: Legal');
       this.requestService.submitSignatureLegal(data).subscribe(
         (response) => {

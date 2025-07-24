@@ -62,7 +62,7 @@ export class LoginComponent implements OnInit {
 
     const roleId = parseInt(role);
 
-    if (roleId === 4 || roleId === 5 || roleId === 6) {
+    if (roleId === 2 || roleId === 3 || roleId === 4) {
       this.router.navigate(['/forward-view']);
     } else {
       this.router.navigate(['/login']);

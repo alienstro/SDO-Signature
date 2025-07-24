@@ -18,7 +18,6 @@ import { TokenService } from '../services/token.service';
 @Component({
   selector: 'app-user-view',
   standalone: false,
-
   templateUrl: './user-view.component.html',
   styleUrl: './user-view.component.css',
 })
