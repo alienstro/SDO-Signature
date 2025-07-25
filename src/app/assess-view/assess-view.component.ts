@@ -53,16 +53,16 @@ export class AssessViewComponent implements OnInit {
         hospitalization: this.assessmentDetails.hospitalization,
         medicalAbstract: this.assessmentDetails.medical_abstract,
         barangayCertificate: this.assessmentDetails.barangay,
-        reviewedBy: this.assessmentDetails.reviewed_by || this.reviewedBy,
-        reviewDate: this.assessmentDetails.date_processed || new Date().toISOString().substring(0, 16)
+        reviewedBy: this.assessmentDetails.documents_reviewed_by || this.reviewedBy,
+        reviewDate: this.assessmentDetails.documents_date_processed || new Date().toISOString().substring(0, 16)
       });
 
       this.secondFormGroup.patchValue({
         signedFilledLaf: this.assessmentDetails.signed_filled_laf,
         completeSupportingDocs: this.assessmentDetails.complete_supporting_documents,
         authorizedSignatureLaf: this.assessmentDetails.authorized_signature_laf,
-        reviewedBy: this.assessmentDetails.reviewed_by || this.reviewedBy,
-        reviewDate: this.assessmentDetails.date_processed || new Date().toISOString().substring(0, 16)
+        reviewedBy: this.assessmentDetails.completeness_reviewed_by || this.reviewedBy,
+        reviewDate: this.assessmentDetails.completeness_date_processed || new Date().toISOString().substring(0, 16)
       });
 
       this.thirdFormGroup.patchValue({
@@ -76,8 +76,7 @@ export class AssessViewComponent implements OnInit {
         borrowersTakeHomePay: this.assessmentDetails.borrowers_take_home_pay,
         paid30Percent: this.assessmentDetails.paid_30_percent,
         percentageOfPrincipalPaid: this.assessmentDetails.percentage_of_principal_paid || 0,
-        reviewedBy: this.assessmentDetails.reviewed_by || this.reviewedBy,
-        reviewDate: this.assessmentDetails.date_processed || new Date().toISOString().substring(0, 16)
+        reviewDate: this.assessmentDetails.eligibility_date_processed || new Date().toISOString().substring(0, 16)
       });
 
       this.fourthFormGroup.patchValue({
@@ -85,9 +84,7 @@ export class AssessViewComponent implements OnInit {
         netTakeHomePayAfterAmortization: this.assessmentDetails.net_take_home_pay_after_deduction || 0,
         monthlyAmortization: this.assessmentDetails.monthly_amortization || 0,
         periodOfLoan: this.assessmentDetails.period_of_loan || 0,
-        dateProcessed: this.assessmentDetails.date_processed || new Date().toISOString().substring(0, 16),
-        processedBy: this.assessmentDetails.processed_by || this.reviewedBy,
-        reviewedBy: this.assessmentDetails.reviewed_by || this.reviewedBy,
+        dateProcessed: this.assessmentDetails.computation_date_processed || new Date().toISOString().substring(0, 16),
         remarks: this.assessmentDetails.remarks || ''
       });
 
