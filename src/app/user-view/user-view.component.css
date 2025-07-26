@@ -166,3 +166,7 @@ h3 {
   border-left: 4px solid #0165b2;
   padding-left: 0.5rem;
 }
+
+.button-generate {
+  margin-left: 1rem;
+}

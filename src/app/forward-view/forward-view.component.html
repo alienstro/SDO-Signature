@@ -39,7 +39,7 @@
           <ng-container matColumnDef="loan_details_id">
             <th mat-header-cell *matHeaderCellDef>Loan Id</th>
             <td mat-cell *matCellDef="let element">
-              {{ element.loan_details_id }}
+              {{ element.application_id }}
             </td>
           </ng-container>
 
@@ -123,15 +123,15 @@
               {{
                 element.status === "Rejected"
                   ? "Rejected"
-                  : roleId === 4
+                  : roleId === 2
                   ? element.signature_hr
                     ? "Endorsed"
                     : "Not Endorsed"
-                  : roleId === 5
+                  : roleId === 3
                   ? element.signature_admin
                     ? "Endorsed"
                     : "Not Endorsed"
-                  : roleId === 6
+                  : roleId === 4
                   ? element.signature_legal
                     ? "Endorsed"
                     : "Not Endorsed"
