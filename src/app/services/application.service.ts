@@ -71,6 +71,11 @@ export class ApplicationService {
     return this.http.get<SignatureDetails[]>(`${this.API_URL}/getSignatureDetails`);
   }
 
+  getSignatureDetailsByApplicationId(application_id: number): Observable<SignatureDetails[]> {
+    return this.http.get<SignatureDetails[]>(`${this.API_URL}/getSignatureDetailsApplicationId/${application_id}`);
+  }
+
+
   /// GET DATA BY ID
 
   getAssessmentDetailsById(applicationId: number): Observable<Assessment[]> {

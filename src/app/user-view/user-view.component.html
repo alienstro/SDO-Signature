@@ -351,10 +351,12 @@
                   <h3>Eligibility of the Borrower and Co-Maker</h3>
                   <table class="details-table">
                     <tr>
-                      <td>
-                        Borrower will not reach mandatory retirement before loan
-                        maturity
-                      </td>
+                      <th>Eligibility Criteria</th>
+                      <th>Status</th>
+                      <th>Age</th>
+                    </tr>
+                    <tr>
+                      <td>Borrower will not reach mandatory retirement before loan maturity</td>
                       <td>
                         <ng-container
                           *ngIf="assessmentDetails[0].borrower_reaches_retirement === 'Yes'; else dashBorrowerRetirement"
@@ -363,13 +365,10 @@
                         </ng-container>
                         <ng-template #dashBorrowerRetirement><mat-icon>close</mat-icon></ng-template>
                       </td>
-                      <td>{{ assessmentDetails[0].borrowers_age }}</td>
+                      <td class="number-highlight">{{ assessmentDetails[0].borrowers_age }}</td>
                     </tr>
                     <tr>
-                      <td>
-                        Co-Maker will not reach mandatory retirement before loan
-                        maturity
-                      </td>
+                      <td>Co-Maker will not reach mandatory retirement before loan maturity</td>
                       <td>
                         <ng-container
                           *ngIf="assessmentDetails[0].comakers_reaches_retirement === 'Yes'; else dashCoMakerRetirement"
@@ -378,7 +377,7 @@
                         </ng-container>
                         <ng-template #dashCoMakerRetirement><mat-icon>close</mat-icon></ng-template>
                       </td>
-                      <td>{{ assessmentDetails[0].comakers_age }}</td>
+                      <td class="number-highlight">{{ assessmentDetails[0].comakers_age }}</td>
                     </tr>
                     <tr>
                       <td>Borrower has Outstanding PF Loan Balance</td>
@@ -390,49 +389,7 @@
                         </ng-container>
                         <ng-template #dashOutstanding><mat-icon>close</mat-icon></ng-template>
                       </td>
-                    </tr>
-                    <!-- The rest of the fields can remain as text if not Yes/No -->
-                    <tr>
-                      <td>Current Loan Balance</td>
-                      <td>{{ assessmentDetails[0].current_loan_balance }}</td>
-                    </tr>
-                    <tr>
-                      <td>Past Due Loans</td>
-                      <td>{{ assessmentDetails[0].past_due_loan }}</td>
-                    </tr>
-                    <tr>
-                      <td>No. of Years past-due</td>
-                      <td>{{ assessmentDetails[0].number_of_years_past_due }}</td>
-                    </tr>
-                    <tr>
-                      <td>No. of Months past-due</td>
-                      <td>{{ assessmentDetails[0].number_of_months_past_due }}</td>
-                    </tr>
-                    <tr>
-                      <td>NET Take-Home Pay meets required threshold</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].borrowers_take_home_pay === 'Yes'; else dashTakeHome"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashTakeHome><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Borrower paid at least 30% of principal (for renewals)</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].paid_30_percent === 'Yes'; else dashPaid30"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashPaid30><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Percentage of Principal Paid</td>
-                      <td>{{ assessmentDetails[0].percentage_of_principal_paid }}</td>
+                      <td></td>
                     </tr>
                   </table>
 

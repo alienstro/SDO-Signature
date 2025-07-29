@@ -186,11 +186,71 @@ export interface Assessment {
 export interface SignatureDetails {
     signature_id: number;
     application_id: number;
+    staff_id_accounting: number;
+    staff_id_secretariat: number;
     staff_id_hr: number;
     staff_id_admin: number;
     staff_id_legal: number;
+    staff_id_asds: number;
+    staff_id_sds: number;
+    signature_accounting: string;
+    signature_secretariat: string;
     signature_hr: string;
     signature_admin: string;
     signature_legal: string;
+    signature_asds: string;
+    signature_sds: string;
+
+    // Add date columns for each signature
+    accounting_date?: Date;
+    secretariat_date?: Date;
+    hr_date?: Date;
+    legal_date?: Date;
+    admin_date?: Date;
+    asds_date?: Date;
+    sds_date?: Date;
     date_submitted: Date;
+
+    // Staff names and designation for each role
+    accounting_first_name?: string;
+    accounting_middle_name?: string;
+    accounting_last_name?: string;
+    accounting_ext_name?: string;
+    accounting_designation?: string;
+
+    secretariat_first_name?: string;
+    secretariat_middle_name?: string;
+    secretariat_last_name?: string;
+    secretariat_ext_name?: string;
+    secretariat_designation?: string;
+
+    hr_first_name?: string;
+    hr_middle_name?: string;
+    hr_last_name?: string;
+    hr_ext_name?: string;
+    hr_designation?: string;
+
+    admin_first_name?: string;
+    admin_middle_name?: string;
+    admin_last_name?: string;
+    admin_ext_name?: string;
+    admin_designation?: string;
+
+    legal_first_name?: string;
+    legal_middle_name?: string;
+    legal_last_name?: string;
+    legal_ext_name?: string;
+    legal_designation?: string;
+
+    asds_first_name?: string;
+    asds_middle_name?: string;
+    asds_last_name?: string;
+    asds_ext_name?: string;
+    asds_designation?: string;
+
+    sds_first_name?: string;
+    sds_middle_name?: string;
+    sds_last_name?: string;
+    sds_ext_name?: string;
+    sds_designation?: string;
 }

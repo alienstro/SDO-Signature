@@ -89,6 +89,20 @@
   margin: 1rem;
 }
 
+.details-table th, .details-table td {
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.details-table th {
+  background: #f2f6fa;
+  font-weight: 600;
+  color: #003366;
+  border-bottom: 2px solid #e0e7ef;
+}
+
 .details-table td {
   border: 1px solid #ccc;
   padding: 0.5rem;
@@ -117,6 +131,12 @@
 .details-table td:nth-child(2) {
   background-color: #f9f9f9;
   width: 100rem;
+}
+
+.details-table .number-highlight {
+  text-align: center;
+  font-weight: bold;
+  color: #0165b2;
 }
 
 .buttons {

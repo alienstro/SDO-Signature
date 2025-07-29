@@ -7,6 +7,7 @@ import {
   BorrowersInformation,
   CoMakersInformation,
   LoanDetails,
+  SignatureDetails,
 } from '../interface/interfaces';
 import { MatDialog } from '@angular/material/dialog';
 import { ApplicationService } from '../services/application.service';
@@ -39,6 +40,7 @@ export class UserViewComponent {
   coMakersInformation: CoMakersInformation[] = [{} as CoMakersInformation];
   assessmentDetails: Assessment[] = [{} as Assessment];
   applicantDetails: Applicant[] = [{} as Applicant];
+  signatureDetails: SignatureDetails[] = [{} as SignatureDetails];
 
   constructor(
     private router: Router,
@@ -534,6 +536,14 @@ export class UserViewComponent {
         this.applicantDetails = Array.isArray(applicant)
           ? applicant
           : [applicant];
+      });
+
+    this.applicationService
+      .getSignatureDetailsByApplicationId(this.application_id)
+      .subscribe((signature) => {
+        this.signatureDetails = Array.isArray(signature)
+          ? signature
+          : [signature];
       });
 
     console.log(this.assessmentDetails[0]);
