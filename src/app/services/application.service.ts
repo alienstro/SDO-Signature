@@ -94,6 +94,12 @@ export class ApplicationService {
     return this.http.get<Applicant[]>(`${this.API_URL}/getApplicant/${applicantId}`);
   }
 
+  getLoanDetailsById(applicationId: number): Observable<any[]> {
+    return this.http.get<any[]>(
+      `${this.API_URL}/getLoanDetailsById/${applicationId}`
+    );
+  }
+
   /// GET DATA IN THE STATE
 
   getLoanApplicationState() {

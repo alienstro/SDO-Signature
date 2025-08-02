@@ -1,0 +1,45 @@
+<div class="main">
+  <div class="certification-form">
+    <h3>Personnel Division/Unit</h3>
+    
+    <p>This is to certify that the above loan applicant/borrower:</p>
+    
+    <div class="form-group">
+      <label>(1) is a</label>
+      <select class="employment-status" [(ngModel)]="employmentStatus" name="employmentStatus">
+        <option value="">Select...</option>
+        <option value="permanent">permanent</option>
+        <option value="co-terminus">co-terminus</option>
+      </select>
+      <span>employee of this Office and is not on leave of absence without pay;</span>
+    </div>
+    
+    <div class="form-group">
+      <label>(2) has net pay of PhP</label>
+      <input 
+        type="number" 
+        class="php-input" 
+        [(ngModel)]="netPay" 
+        name="netPay"
+        placeholder="0.00"
+        step="0.01"
+        min="0">
+      <span>for the payroll month & Year of</span>
+      <input 
+        type="month" 
+        class="date-input" 
+        [(ngModel)]="payrollMonth" 
+        name="payrollMonth">
+      <span>; and</span>
+    </div>
+    
+    <div class="form-group">
+      <label>(3) has given the true and correct information on the Loan Application Form.</label>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" (click)="onSubmit()">Submit</button>
+      <button class="btn-reset" (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+</div>

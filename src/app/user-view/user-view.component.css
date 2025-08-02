@@ -89,54 +89,33 @@
   margin: 1rem;
 }
 
-.details-table th, .details-table td {
-  padding: 1rem;
-  font-size: 1rem;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.details-table th {
-  background: #f2f6fa;
-  font-weight: 600;
-  color: #003366;
-  border-bottom: 2px solid #e0e7ef;
-}
-
 .details-table td {
   border: 1px solid #ccc;
   padding: 0.5rem;
   font-size: 0.8rem;
-  white-space: nowrap;
 }
 
-.details-table td:first-child {
+.details-table tr td:first-child,
+.details-table tr th:first-child {
   font-weight: 600;
   background-color: #f2f2f2;
   color: #333;
-  width: 20rem; /* 👈 Set your fixed width here */
-  white-space: normal; /* Allows wrapping if needed */
+  width: 24rem !important;
+  min-width: 24rem !important;
+  max-width: 24rem !important;
+  white-space: normal;
 }
 
-.profile-table td:first-child {
-  font-weight: 600;
-  background-color: #f2f2f2;
-  color: #333;
-  width: 10rem; /* 👈 Set your fixed width here */
-
-  white-space: normal; /* Allows wrapping if needed */
+.details-table th {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  font-size: 0.8rem;
 }
-
 
 .details-table td:nth-child(2) {
   background-color: #f9f9f9;
-  width: 100rem;
-}
-
-.details-table .number-highlight {
-  text-align: center;
-  font-weight: bold;
-  color: #0165b2;
+  width: 100%;
+  white-space: nowrap;
 }
 
 .buttons {
@@ -156,7 +135,6 @@
   border-radius: 5px;
   transition: 0.2s ease;
   gap: 0.3rem;
-  margin-left: 1rem;
 }
 
 .button-action:hover {
@@ -188,5 +166,5 @@ h3 {
 }
 
 .button-generate {
-  margin-left: 1rem;
+  margin: 1rem 0 0 1rem;
 }

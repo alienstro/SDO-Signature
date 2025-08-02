@@ -28,6 +28,8 @@ import { EndorseComponent } from './endorse/endorse.component';
 import { UserViewComponent } from './user-view/user-view.component';
 import { FormsModule } from '@angular/forms';
 import { RejectDialogComponent } from './reject-dialog/reject-dialog.component';
+import { HrDialogComponent } from './hr-dialog/hr-dialog.component';
+import {MatSelectModule} from '@angular/material/select';
 
 @NgModule({
   declarations: [
@@ -39,6 +41,7 @@ import { RejectDialogComponent } from './reject-dialog/reject-dialog.component';
     AssessViewComponent,
     UserViewComponent,
     RejectDialogComponent,
+    HrDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -59,7 +62,8 @@ import { RejectDialogComponent } from './reject-dialog/reject-dialog.component';
     HttpClientModule,
     MatCheckboxModule,
     MatTabsModule,
-    FormsModule
+    FormsModule,
+    MatSelectModule
   ],
   providers: [],
   bootstrap: [AppComponent]

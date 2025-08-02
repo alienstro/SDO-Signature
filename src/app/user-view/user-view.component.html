@@ -42,6 +42,7 @@
               <mat-tab-group>
                 <mat-tab label="Loan Application Details">
                   <!-- Loan Details -->
+
                   <h3 style="margin-top: 1rem">Loan Details</h3>
                   <table class="details-table">
                     <tr>
@@ -64,6 +65,16 @@
                       <td>Purpose</td>
                       <td>{{ loanDetails[0].purpose }}</td>
                     </tr>
+                    <tr>
+                      <td>Other Purpose</td>
+                      <td>
+                        {{
+                          loanDetails[0].other_purpose
+                            ? loanDetails[0].other_purpose
+                            : "No Other Purpose"
+                        }}
+                      </td>
+                    </tr>
                   </table>
 
                   <!-- Borrower's Information -->
@@ -79,6 +90,10 @@
                         {{ borrowersInformation[0].first_name }}
                         {{ borrowersInformation[0].last_name }}
                       </td>
+                    </tr>
+                    <tr>
+                      <td>Employee Position</td>
+                      <td>{{ borrowersInformation[0].position }}</td>
                     </tr>
                     <tr>
                       <td>Mobile No.</td>
@@ -127,316 +142,138 @@
                   <table class="details-table">
                     <tr>
                       <td>Employee Number</td>
-                      <td>{{ coMakersInformation[0].co_employee_number }}</td>
-                    </tr>
-                    <tr>
-                      <td>Employee Name</td>
-                      <td>
-                        {{ coMakersInformation[0].co_first_name }}
-                        {{ coMakersInformation[0].co_last_name }}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Mobile No.</td>
-                      <td>{{ coMakersInformation[0].co_mobile_number }}</td>
-                    </tr>
-                    <tr>
-                      <td>Address</td>
-                      <td>
-                        {{ coMakersInformation[0].co_region }},
-                        {{ coMakersInformation[0].co_province }},
-                        {{ coMakersInformation[0].co_street }}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Employment Status</td>
-                      <td>{{ coMakersInformation[0].co_employment_status }}</td>
-                    </tr>
-                    <tr>
-                      <td>Date of Birth</td>
-                      <td>{{ coMakersInformation[0].co_date_of_birth }}</td>
-                    </tr>
-                    <tr>
-                      <td>Age</td>
-                      <td>{{ coMakersInformation[0].co_age }}</td>
-                    </tr>
-                    <tr>
-                      <td>Office</td>
-                      <td>{{ coMakersInformation[0].co_office }}</td>
-                    </tr>
-                    <tr>
-                      <td>Office Tel No.</td>
-                      <td>{{ coMakersInformation[0].co_office_tel_number }}</td>
-                    </tr>
-                    <tr>
-                      <td>Monthly Salary</td>
-                      <td>{{ coMakersInformation[0].co_monthly_salary }}</td>
-                    </tr>
-                    <tr>
-                      <td>Years In Service</td>
-                      <td>{{ coMakersInformation[0].co_years_in_service }}</td>
-                    </tr>
-                  </table>
-                </mat-tab>
-
-                <mat-tab label="Loan Application PDF"> pdf </mat-tab>
-              </mat-tab-group>
-            </mat-tab>
-
-            <mat-tab label="Assessment Form">
-              <mat-tab-group>
-                <mat-tab label="Form Details">
-                  <!-- Documents Submitted -->
-                  <h3 style="margin-top: 1rem">Documents Submitted</h3>
-                  <table class="details-table">
-                    <tr>
-                      <td>Loan Application Form (LAF)</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].loan_application_form === 'Yes'; else dashLAF"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashLAF><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Authorization To Deduct</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].authorization_to_deduct === 'Yes'; else dashAuth"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashAuth><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Latest Copy of pay slip</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].latest_pay_slip === 'Yes'; else dashPayslip"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashPayslip><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Photocopy of Deped ID</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].photocopy_deped_id === 'Yes'; else dashDepedID"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashDepedID><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>
-                        Document showing proof has at least 2 years experience
-                      </td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].proof_co_terminus === 'Yes'; else dashProof"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashProof><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Others</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].others === 'Yes'; else dashOthers"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashOthers><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Additional Documents for Additional Loans</td>
-                      <td>
-                        <mat-icon>close</mat-icon>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Letter of Request</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].letter_of_request === 'Yes'; else dashLetter"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashLetter><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Hospitalization/Medical Expenses</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].hospitalization === 'Yes'; else dashHospital"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashHospital><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Medical Abstract/Certicate/Prescription/Diagnosis</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].medical_abstract === 'Yes'; else dashMedical"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashMedical><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Barangay/LGU Certificate</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].barangay === 'Yes'; else dashBarangay"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashBarangay><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                  </table>
-
-                  <!-- Completeness and Veracity -->
-                  <h3>Completeness and Veracity of Submitted Documents</h3>
-                  <table class="details-table">
-                    <tr>
-                      <td>Signed and completely filled out LAF</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].signed_filled_laf === 'Yes'; else dashSignedLAF"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashSignedLAF><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Complete supporting documents for type of loan</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].complete_supporting_documents === 'Yes'; else dashSupporting"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashSupporting><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Signature on LAF are by authorized signatories</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].authorized_signature_laf === 'Yes'; else dashSignature"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashSignature><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                    </tr>
-                  </table>
-
-                  <!-- Eligibility -->
-                  <h3>Eligibility of the Borrower and Co-Maker</h3>
-                  <table class="details-table">
-                    <tr>
-                      <th>Eligibility Criteria</th>
-                      <th>Status</th>
-                      <th>Age</th>
-                    </tr>
-                    <tr>
-                      <td>Borrower will not reach mandatory retirement before loan maturity</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].borrower_reaches_retirement === 'Yes'; else dashBorrowerRetirement"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashBorrowerRetirement><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                      <td class="number-highlight">{{ assessmentDetails[0].borrowers_age }}</td>
-                    </tr>
-                    <tr>
-                      <td>Co-Maker will not reach mandatory retirement before loan maturity</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].comakers_reaches_retirement === 'Yes'; else dashCoMakerRetirement"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashCoMakerRetirement><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                      <td class="number-highlight">{{ assessmentDetails[0].comakers_age }}</td>
-                    </tr>
-                    <tr>
-                      <td>Borrower has Outstanding PF Loan Balance</td>
-                      <td>
-                        <ng-container
-                          *ngIf="assessmentDetails[0].borrowers_has_outstanding_balance === 'Yes'; else dashOutstanding"
-                        >
-                          <mat-icon>check_box</mat-icon>
-                        </ng-container>
-                        <ng-template #dashOutstanding><mat-icon>close</mat-icon></ng-template>
-                      </td>
-                      <td></td>
-                    </tr>
-                  </table>
-
-                  <!-- Computation -->
-                  <h3>Computation of Loan</h3>
-                  <table class="details-table">
-                    <tr>
-                      <td>Principal Amount of Loan</td>
-                      <td>{{ assessmentDetails[0].principal_loan_amount }}</td>
-                    </tr>
-                    <tr>
-                      <td>Principal</td>
-                      <td>{{ assessmentDetails[0].principal }}</td>
-                    </tr>
-                    <tr>
-                      <td>Interest</td>
-                      <td>{{ assessmentDetails[0].interest }}</td>
-                    </tr>
-                    <tr>
-                      <td>Net Take Home Pay After Deduction</td>
                       <td>
                         {{
-                          assessmentDetails[0].net_take_home_pay_after_deduction
+                          coMakersInformation[0].co_employee_number
+                            ? coMakersInformation[0].co_employee_number
+                            : noData
                         }}
                       </td>
                     </tr>
                     <tr>
-                      <td>Monthly Amortization</td>
-                      <td>{{ assessmentDetails[0].monthly_amortization }}</td>
+                      <td>Employee Name</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_first_name
+                            ? coMakersInformation[0].co_first_name
+                            : noData
+                        }}
+                        {{ coMakersInformation[0].co_last_name }}
+                      </td>
                     </tr>
                     <tr>
-                      <td>Period of Loan</td>
-                      <td>{{ assessmentDetails[0].period_of_loan }}</td>
+                      <td>Employee Position</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].position
+                            ? coMakersInformation[0].position
+                            : noData
+                        }}
+                      </td>
                     </tr>
                     <tr>
-                      <td>Remarks</td>
-                      <td>{{ assessmentDetails[0].remarks }}</td>
+                      <td>Mobile No.</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_mobile_number
+                            ? coMakersInformation[0].co_mobile_number
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Address</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_region
+                            ? coMakersInformation[0].co_region +
+                              ", " +
+                              coMakersInformation[0].co_province +
+                              ", " +
+                              coMakersInformation[0].co_street
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Employment Status</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_employment_status
+                            ? coMakersInformation[0].co_employment_status
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Date of Birth</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_date_of_birth
+                            ? coMakersInformation[0].co_date_of_birth
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Age</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_age
+                            ? coMakersInformation[0].co_age
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Office</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_office
+                            ? coMakersInformation[0].co_office
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Office Tel No.</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_office_tel_number
+                            ? coMakersInformation[0].co_office_tel_number
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Monthly Salary</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_monthly_salary
+                            ? coMakersInformation[0].co_monthly_salary
+                            : noData
+                        }}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Years In Service</td>
+                      <td>
+                        {{
+                          coMakersInformation[0].co_years_in_service
+                            ? coMakersInformation[0].co_years_in_service
+                            : noData
+                        }}
+                      </td>
                     </tr>
                   </table>
                 </mat-tab>
 
-                <mat-tab label="Assessment Form PDF">
+                <mat-tab label="Loan Application PDF">
                   <div class="pdf-preview-container">
                     <button
                       mat-raised-button
                       color="primary"
-                      (click)="generateAndPreviewPdfAssessment()"
+                      (click)="generateAndPreviewPdf()"
                       class="button-generate"
                     >
                       Generate & Preview PDF
@@ -452,7 +289,7 @@
                         margin-top: 1rem;
                       "
                     ></iframe>
-                  </div>  
+                  </div>
                 </mat-tab>
               </mat-tab-group>
             </mat-tab>
@@ -516,10 +353,27 @@
         </button>
         <button
           class="button-action"
+          style="margin-left: 1rem"
+          (click)="openAssess()"
+          *ngIf="department_id === 3"
+        >
+          <span>Assess</span>
+        </button>
+        <button
+          class="button-action"
+          style="margin-left: 1rem"
           (click)="openReject()"
-          *ngIf="department_id === 5"
+          *ngIf="department_id === 3"
         >
           <span>Reject</span>
+        </button>
+        <button
+          class="button-action"
+          style="margin-left: 1rem"
+          (click)="openHrDialog()"
+          *ngIf="department_id === 1"
+        >
+          <span>Assess</span>
         </button>
       </div>
     </div>

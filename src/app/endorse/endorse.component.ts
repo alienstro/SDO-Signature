@@ -1,4 +1,10 @@
-import { Component, ElementRef, Inject, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import SignaturePad from 'signature_pad';
 import { ApplicationService } from '../services/application.service';
@@ -6,6 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { RequestService } from '../services/request.service';
 import { TokenService } from '../services/token.service';
 import { Router } from '@angular/router';
+import { Assessment, BorrowersInformation } from '../interface/interfaces';
 
 @Component({
   selector: 'app-endorse',
@@ -14,7 +21,7 @@ import { Router } from '@angular/router';
   templateUrl: './endorse.component.html',
   styleUrl: './endorse.component.css',
 })
-export class EndorseComponent {
+export class EndorseComponent implements OnInit {
   @ViewChild('signaturePad', { static: true })
   signaturePadElement!: ElementRef<HTMLCanvasElement>;
   @ViewChild('fileInput', { static: false })
@@ -24,6 +31,9 @@ export class EndorseComponent {
   application_id!: number;
   staff_id!: number;
   department_id!: string;
+
+  borrowersInformation: BorrowersInformation[] = [{} as BorrowersInformation];
+  assessmentInformation: Assessment[] = [{} as Assessment];
 
   constructor(
     public dialogRef: MatDialogRef<EndorseComponent>,
@@ -120,55 +130,75 @@ export class EndorseComponent {
 
     const departmentId = parseInt(department_id);
 
-    if (departmentId === 2) {
-      console.log('Department: HR');
-      this.requestService.submitSignatureHR(data).subscribe(
-        (response) => {
-          this.snackbar.open(
-            'Signature confirmed and uploaded successfully.',
-            '',
-            {
-              duration: 3000,
-            }
-          );
-          this.applicationService.updateSignatureDetails(
-            signatureImage,
-            this.application_id,
-            department_id
-          );
-          this.dialogRef.close();
-          this.router.navigate(['/forward-view']);
-        },
-        (error) => {
-          console.error('Error uploading signature:', error);
-          this.snackbar.open('Failed to upload signature.');
-        }
-      );
+    if (departmentId === 1) {
+      if (this.borrowersInformation[0].net_pay) {
+        console.log('Department: HR');
+        this.requestService.submitSignatureHR(data).subscribe(
+          (response) => {
+            this.snackbar.open(
+              'Signature confirmed and uploaded successfully.',
+              '',
+              {
+                duration: 3000,
+              }
+            );
+            this.applicationService.updateSignatureDetails(
+              signatureImage,
+              this.application_id,
+              department_id
+            );
+            this.dialogRef.close();
+            this.router.navigate(['/forward-view']);
+          },
+          (error) => {
+            console.error('Error uploading signature:', error);
+            this.snackbar.open('Failed to upload signature.');
+          }
+        );
+      } else {
+        this.snackbar.open(
+          'Please assess the application form first!',
+          'close',
+          {
+            duration: 3000,
+          }
+        );
+      }
     } else if (departmentId === 3) {
-      console.log('Department: Admin');
-      this.requestService.submitSignatureAdmin(data).subscribe(
-        (response) => {
-          this.snackbar.open(
-            'Signature confirmed and uploaded successfully.',
-            '',
-            {
-              duration: 3000,
-            }
-          );
-          this.applicationService.updateSignatureDetails(
-            signatureImage,
-            this.application_id,
-            department_id
-          );
-          this.dialogRef.close();
-          this.router.navigate(['/forward-view']);
-        },
-        (error) => {
-          console.error('Error uploading signature:', error);
-          this.snackbar.open('Failed to upload signature.');
-        }
-      );
-    } else if (departmentId === 4) {
+      if (this.assessmentInformation[0]) {
+        console.log('yes');
+        console.log('Department: Admin');
+        this.requestService.submitSignatureAdmin(data).subscribe(
+          (response) => {
+            this.snackbar.open(
+              'Signature confirmed and uploaded successfully.',
+              '',
+              {
+                duration: 3000,
+              }
+            );
+            this.applicationService.updateSignatureDetails(
+              signatureImage,
+              this.application_id,
+              department_id
+            );
+            this.dialogRef.close();
+            this.router.navigate(['/forward-view']);
+          },
+          (error) => {
+            console.error('Error uploading signature:', error);
+            this.snackbar.open('Failed to upload signature.');
+          }
+        );
+      } else {
+        console.log('nuh uh');
+        this.snackbar.open(
+          'Please fill up the assessment form first!',
+          'close',
+          { duration: 3000 }
+        );
+      }
+    } else if (departmentId === 2) {
       console.log('Department: Legal');
       this.requestService.submitSignatureLegal(data).subscribe(
         (response) => {
@@ -194,6 +224,7 @@ export class EndorseComponent {
       );
     } else {
       console.error('No Department Id');
+      this.snackbar.open('Error. Please try again later.');
     }
   }
 
@@ -202,25 +233,21 @@ export class EndorseComponent {
     this.dialogRef.close();
   }
 
-  // private sendToBackend(signatureImage: string): void {
-  //   // Example POST request to backend
-  //   const payload = { signature: signatureImage };
+  ngOnInit(): void {
+    this.applicationService
+      .getBorrowersInformationById(this.application_id)
+      .subscribe((borrowers) => {
+        this.borrowersInformation = Array.isArray(borrowers)
+          ? borrowers
+          : [borrowers];
+      });
 
-  //   fetch('https://your-backend-api-endpoint/signature', {
-  //     method: 'POST',
-  //     headers: {
-  //       'Content-Type': 'application/json'
-  //     },
-  //     body: JSON.stringify(payload)
-  //   })
-  //     .then(response => response.json())
-  //     .then(data => {
-  //       console.log('Signature uploaded successfully:', data);
-  //       alert('Signature confirmed and uploaded.');
-  //     })
-  //     .catch(error => {
-  //       console.error('Error uploading signature:', error);
-  //       alert('Failed to upload signature.');
-  //     });
-  // }
+    this.applicationService
+      .getAssessmentDetailsById(this.application_id)
+      .subscribe((assessment) => {
+        this.assessmentInformation = Array.isArray(assessment)
+          ? assessment
+          : [assessment];
+      });
+  }
 }

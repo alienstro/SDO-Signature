@@ -52,6 +52,24 @@ export class RequestService {
     );
   }
 
+   assessLoanApplicationAdmin(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(
+      `${API_URL}/loanApplication/assessLoanApplicationAdmin`,
+      data,
+      { headers }
+    );
+  }
+
+  assessPersonnelBorrowers(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(
+      `${API_URL}/loanApplication/assessPersonnelBorrowers`,
+      data,
+      { headers }
+    );
+  }
+
   // addLoanApplication(data: any): Observable<any> {
   //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
   //   return this.http.post(`${API_URL}/addLoanData`, data, { headers });
