@@ -157,7 +157,7 @@ export class EndorseComponent implements OnInit {
         );
       } else {
         this.snackbar.open(
-          'Please assess the application form first!',
+          'Kindly complete the assessment form before proceeding.',
           'close',
           {
             duration: 3000,
@@ -193,7 +193,7 @@ export class EndorseComponent implements OnInit {
       } else {
         console.log('nuh uh');
         this.snackbar.open(
-          'Please fill up the assessment form first!',
+          'Kindly complete the assessment form before proceeding.',
           'close',
           { duration: 3000 }
         );
