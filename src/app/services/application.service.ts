@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, forkJoin, Observable } from 'rxjs';
-import { Applicant, Assessment, BorrowersInformation, CoMakersInformation, LoanApplication, LoanDetails, MergedLoanApplicationDetails, SignatureDetails } from '../interface/interfaces';
+import { Applicant, Assessment, BorrowersInformation, CoMakersInformation, Documents, LoanApplication, LoanDetails, MergedLoanApplicationDetails, SignatureDetails } from '../interface/interfaces';
 import { API_URL } from '../constant';
 import { TokenService } from './token.service';
 
@@ -73,6 +73,10 @@ export class ApplicationService {
 
   getSignatureDetailsByApplicationId(application_id: number): Observable<SignatureDetails[]> {
     return this.http.get<SignatureDetails[]>(`${this.API_URL}/getSignatureDetailsApplicationId/${application_id}`);
+  }
+
+  getDocumentsByApplicationId(application_id: number):Observable<Documents[]> {
+    return this.http.get<Documents[]>(`${this.API_URL}/getDocuments/${application_id}`);
   }
 
 

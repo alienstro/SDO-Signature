@@ -37,6 +37,7 @@ export class ForwardViewComponent implements OnInit {
     'type_of_loan',
     'purpose',
     'date_submitted',
+    'remarks_message',
     'action',
     'status',
   ];
@@ -111,15 +112,14 @@ export class ForwardViewComponent implements OnInit {
   applyFilter(): void {
     const searchValue = this.searchKey.trim().toLowerCase();
     this.dataSource.filterPredicate = (data: any, filter: string) => {
-      // If status is Rejected, always return 'Rejected'
       let status: string;
       if (data.status === 'Rejected') {
         status = 'Rejected';
-      } else if (this.roleId === '4') {
+      } else if (this.roleId === 1) {
         status = data.signature_hr ? 'Endorsed' : 'Not Endorsed';
-      } else if (this.roleId === '5') {
+      } else if (this.roleId === 3) {
         status = data.signature_admin ? 'Endorsed' : 'Not Endorsed';
-      } else if (this.roleId === '6') {
+      } else if (this.roleId === 2) {
         status = data.signature_legal ? 'Endorsed' : 'Not Endorsed';
       } else {
         status = 'Pending';

@@ -296,50 +296,88 @@
 
             <mat-tab label="Uploaded Documents">
               <mat-tab-group>
-                <mat-tab label="Authority To Deduct">
-                  <iframe
-                    [src]="transform(url.authorityToDeduct)"
-                    frameborder="0"
-                  ></iframe>
-                </mat-tab>
-
                 <mat-tab label="Payslip of Applicant">
                   <iframe
+                    *ngIf="this.documentsDetails[0].payslipApplicant_path"
                     [src]="transform(url.payslipApplicant)"
                     frameborder="0"
                   ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].payslipApplicant_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
 
                 <mat-tab label="Payslip of CoMaker">
                   <iframe
+                    *ngIf="this.documentsDetails[0].payslipComaker_path"
                     [src]="transform(url.payslipComaker)"
                     frameborder="0"
                   ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].payslipComaker_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
 
                 <mat-tab label="Id of Applicant">
                   <iframe
+                    *ngIf="this.documentsDetails[0].idApplicant_path"
                     [src]="transform(url.idApplicant)"
                     frameborder="0"
                   ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].idApplicant_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
 
                 <mat-tab label="Id of CoMaker">
                   <iframe
+                    *ngIf="this.documentsDetails[0].idComaker_path"
                     [src]="transform(url.idComaker)"
                     frameborder="0"
                   ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].idComaker_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
 
                 <mat-tab label="CSC Appointment">
-                  <iframe [src]="transform(url.csc)" frameborder="0"></iframe>
+                  <iframe
+                    *ngIf="this.documentsDetails[0].cscAppointment_path"
+                    [src]="transform(url.csc)"
+                    frameborder="0"
+                  ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].cscAppointment_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
 
                 <mat-tab label="Emergency Loan">
                   <iframe
+                    *ngIf="this.documentsDetails[0].emergency_path"
                     [src]="transform(url.emergency)"
                     frameborder="0"
                   ></iframe>
+                  <div
+                    class="no-uploaded-document"
+                    *ngIf="!this.documentsDetails[0].emergency_path"
+                  >
+                    No Uploaded Document
+                  </div>
                 </mat-tab>
               </mat-tab-group>
             </mat-tab>

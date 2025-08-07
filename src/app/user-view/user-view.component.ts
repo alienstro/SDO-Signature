@@ -6,12 +6,13 @@ import {
   Assessment,
   BorrowersInformation,
   CoMakersInformation,
+  Documents,
   LoanDetails,
   SignatureDetails,
 } from '../interface/interfaces';
 import { MatDialog } from '@angular/material/dialog';
 import { ApplicationService } from '../services/application.service';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DOC_URL } from '../constant';
 import { RejectDialogComponent } from '../reject-dialog/reject-dialog.component';
 import { TokenService } from '../services/token.service';
@@ -46,8 +47,11 @@ export class UserViewComponent {
   assessmentDetails: Assessment[] = [{} as Assessment];
   applicantDetails: Applicant[] = [{} as Applicant];
   signatureDetails: SignatureDetails[] = [{} as SignatureDetails];
+  documentsDetails: Documents[] = [{} as Documents];
 
   noData: string = 'No Data Yet';
+
+  private pdfCache: { [key: string]: SafeResourceUrl } = {};
 
   constructor(
     private router: Router,
@@ -99,12 +103,15 @@ export class UserViewComponent {
     });
   }
 
-  transform(url: string) {
-    return this.domSanitizer.bypassSecurityTrustResourceUrl(url);
+  transform(url: string): SafeResourceUrl {
+    if (!this.pdfCache[url]) {
+      this.pdfCache[url] =
+        this.domSanitizer.bypassSecurityTrustResourceUrl(url);
+    }
+    return this.pdfCache[url];
   }
 
   url = {
-    authorityToDeduct: '',
     csc: '',
     emergency: '',
     idApplicant: '',
@@ -377,7 +384,7 @@ export class UserViewComponent {
         .join(' '),
       co_makers_date: this.coMakersInformation[0]?.co_date
         ? this.formatDateToLong(this.coMakersInformation[0].co_date.toString())
-        : 'No Date Yet',
+        : '',
 
       personnel_signature: hrSignatureImage,
       personnel_name: [
@@ -390,10 +397,14 @@ export class UserViewComponent {
       personnel_designation: this.signatureDetails[0]?.hr_designation,
       personnel_date: this.signatureDetails[0]?.hr_date
         ? this.formatDateToLong(this.signatureDetails[0]?.hr_date.toString())
-        : 'No Date Yet',
+        : '',
       permanent:
+        typeof this.borrowersInformation[0]?.employment_status_hr ===
+          'string' &&
         this.borrowersInformation[0].employment_status_hr.includes('permanent'),
       co_terminus:
+        typeof this.borrowersInformation[0]?.employment_status_hr ===
+          'string' &&
         this.borrowersInformation[0].employment_status_hr.includes(
           'co-terminus'
         ),
@@ -402,7 +413,7 @@ export class UserViewComponent {
         ? this.formatDateToMonthYear(
             this.borrowersInformation[0]?.payroll_date.toString()
           )
-        : 'No Date Yet',
+        : '',
 
       legal_signature: legalSignatureImage,
       legal_name: [
@@ -415,7 +426,7 @@ export class UserViewComponent {
       legal_designation: this.signatureDetails[0]?.legal_designation,
       legal_date: this.signatureDetails[0]?.legal_date
         ? this.formatDateToLong(this.signatureDetails[0]?.legal_date.toString())
-        : 'No Date Yet',
+        : '',
     };
 
     const fields = [
@@ -952,16 +963,6 @@ export class UserViewComponent {
 
     console.log(this.application_id);
 
-    this.url = {
-      authorityToDeduct: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/authorityToDeduct.pdf`,
-      csc: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/csc.pdf`,
-      emergency: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/emergency.pdf`,
-      idApplicant: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/idApplicant.pdf`,
-      idComaker: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/idComaker.pdf`,
-      payslipApplicant: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/payslipApplicant.pdf`,
-      payslipComaker: `${DOC_URL}/${this.applicant_id}/documents/${this.application_id}/payslipComaker.pdf`,
-    };
-
     this.applicationService
       .getBorrowersInformationById(this.application_id)
       .subscribe((borrowers) => {
@@ -1001,6 +1002,23 @@ export class UserViewComponent {
         this.signatureDetails = Array.isArray(signature)
           ? signature
           : [signature];
+      });
+
+    this.applicationService
+      .getDocumentsByApplicationId(this.application_id)
+      .subscribe((documents) => {
+        this.documentsDetails = Array.isArray(documents)
+          ? documents
+          : [documents];
+
+        this.url = {
+          csc: `${DOC_URL}/${this.documentsDetails[0].cscAppointment_path}`,
+          emergency: `${DOC_URL}/${this.documentsDetails[0].emergency_path}`,
+          idApplicant: `${DOC_URL}/${this.documentsDetails[0].idApplicant_path}`,
+          idComaker: `${DOC_URL}/${this.documentsDetails[0].idComaker_path}`,
+          payslipApplicant: `${DOC_URL}/${this.documentsDetails[0].payslipApplicant_path}`,
+          payslipComaker: `${DOC_URL}/${this.documentsDetails[0].payslipComaker_path}`,
+        };
       });
 
     console.log(this.assessmentDetails[0]);

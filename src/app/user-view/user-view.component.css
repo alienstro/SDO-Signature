@@ -138,8 +138,8 @@
 }
 
 .button-action:hover {
-    cursor: pointer;
-    background-color: #004e89;
+  cursor: pointer;
+  background-color: #004e89;
 }
 
 iframe {
@@ -167,4 +167,19 @@ h3 {
 
 .button-generate {
   margin: 1rem 0 0 1rem;
+}
+
+.no-uploaded-document {
+  height: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin: 2rem;
+  text-align: center;
+  color: #5f6368;
+  border: 1px solid #e0e0e0;
 }

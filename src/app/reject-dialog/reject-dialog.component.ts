@@ -57,7 +57,7 @@ export class RejectDialogComponent {
       remarks: remarks,
     };
 
-    if (departmentId === 5) {
+    if (departmentId === 3) {
       console.log('Admin');
       this.requestService.rejectApprovalAdmin(data).subscribe({
         next: (res) => {
