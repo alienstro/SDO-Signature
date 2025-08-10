@@ -46,13 +46,10 @@ export class RequestService {
 
   rejectApprovalAdmin(data: any): Observable<any> {
     console.log(data);
-    return this.http.post(
-      `${API_URL}` + `/loanApplication/rejectAdmin`,
-      data
-    );
+    return this.http.post(`${API_URL}` + `/loanApplication/rejectAdmin`, data);
   }
 
-   assessLoanApplicationAdmin(data: any): Observable<any> {
+  assessLoanApplicationAdmin(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(
       `${API_URL}/loanApplication/assessLoanApplicationAdmin`,
@@ -67,6 +64,14 @@ export class RequestService {
       `${API_URL}/loanApplication/assessPersonnelBorrowers`,
       data,
       { headers }
+    );
+  }
+
+  editPasswordStaff(data: any): Observable<any> {
+    console.log('request service staff: ', data);
+    return this.http.put(
+      `${API_URL}` + `/staffUser/change-password/${data.staff_id}`,
+      data
     );
   }
 

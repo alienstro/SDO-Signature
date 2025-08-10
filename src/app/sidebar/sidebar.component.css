@@ -111,3 +111,11 @@ button:hover {
     cursor: pointer;
     background-color: #004e89;
 }
+
+.bottom-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}

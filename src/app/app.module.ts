@@ -30,6 +30,7 @@ import { FormsModule } from '@angular/forms';
 import { RejectDialogComponent } from './reject-dialog/reject-dialog.component';
 import { HrDialogComponent } from './hr-dialog/hr-dialog.component';
 import {MatSelectModule} from '@angular/material/select';
+import { ChangePasswordComponent } from './change-password/change-password.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import {MatSelectModule} from '@angular/material/select';
     UserViewComponent,
     RejectDialogComponent,
     HrDialogComponent,
+    ChangePasswordComponent,
   ],
   imports: [
     BrowserModule,
