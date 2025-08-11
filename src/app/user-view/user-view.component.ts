@@ -370,7 +370,8 @@ export class UserViewComponent {
         this.borrowersInformation[0]?.last_name ?? '',
       ]
         .filter(Boolean)
-        .join(' '),
+        .join(' ')
+        .toUpperCase(),
       borrower_date: this.formatDateToLong(
         this.borrowersInformation[0]?.date.toString()
       ),
@@ -381,7 +382,8 @@ export class UserViewComponent {
         this.coMakersInformation[0]?.co_last_name ?? '',
       ]
         .filter(Boolean)
-        .join(' '),
+        .join(' ')
+        .toUpperCase(),
       co_makers_date: this.coMakersInformation[0]?.co_date
         ? this.formatDateToLong(this.coMakersInformation[0].co_date.toString())
         : '',
@@ -393,7 +395,8 @@ export class UserViewComponent {
         this.signatureDetails[0]?.hr_last_name ?? '',
       ]
         .filter(Boolean)
-        .join(' '),
+        .join(' ')
+        .toUpperCase(),
       personnel_designation: this.signatureDetails[0]?.hr_designation,
       personnel_date: this.signatureDetails[0]?.hr_date
         ? this.formatDateToLong(this.signatureDetails[0]?.hr_date.toString())
@@ -422,7 +425,8 @@ export class UserViewComponent {
         this.signatureDetails[0]?.legal_last_name ?? '',
       ]
         .filter(Boolean)
-        .join(' '),
+        .join(' ')
+        .toUpperCase(),
       legal_designation: this.signatureDetails[0]?.legal_designation,
       legal_date: this.signatureDetails[0]?.legal_date
         ? this.formatDateToLong(this.signatureDetails[0]?.legal_date.toString())
