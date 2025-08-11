@@ -51,7 +51,7 @@
                     </tr>
                     <tr>
                       <td>Loan Amount</td>
-                      <td>PHP {{ loanDetails[0].loan_amount }}</td>
+                      <td>PHP {{ this.numberWithCommasAndDecimal(loanDetails[0].loan_amount)}}</td>
                     </tr>
                     <tr>
                       <td>Loan Type</td>
@@ -129,7 +129,7 @@
                     </tr>
                     <tr>
                       <td>Monthly Salary</td>
-                      <td>{{ borrowersInformation[0].monthly_salary }}</td>
+                      <td>{{ this.numberWithCommasAndDecimal(borrowersInformation[0].monthly_salary) }}</td>
                     </tr>
                     <tr>
                       <td>Years In Service</td>
@@ -250,7 +250,7 @@
                       <td>
                         {{
                         coMakersInformation[0].co_monthly_salary
-                        ? coMakersInformation[0].co_monthly_salary
+                        ? this.numberWithCommasAndDecimal(coMakersInformation[0].co_monthly_salary)
                         : noData
                         }}
                       </td>
