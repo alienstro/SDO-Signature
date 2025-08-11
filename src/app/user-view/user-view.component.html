@@ -69,9 +69,9 @@
                       <td>Other Purpose</td>
                       <td>
                         {{
-                          loanDetails[0].other_purpose
-                            ? loanDetails[0].other_purpose
-                            : "No Other Purpose"
+                        loanDetails[0].other_purpose
+                        ? loanDetails[0].other_purpose
+                        : "No Other Purpose"
                         }}
                       </td>
                     </tr>
@@ -144,9 +144,9 @@
                       <td>Employee Number</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_employee_number
-                            ? coMakersInformation[0].co_employee_number
-                            : noData
+                        coMakersInformation[0].co_employee_number
+                        ? coMakersInformation[0].co_employee_number
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -154,9 +154,9 @@
                       <td>Employee Name</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_first_name
-                            ? coMakersInformation[0].co_first_name
-                            : noData
+                        coMakersInformation[0].co_first_name
+                        ? coMakersInformation[0].co_first_name
+                        : noData
                         }}
                         {{ coMakersInformation[0].co_last_name }}
                       </td>
@@ -165,9 +165,9 @@
                       <td>Employee Position</td>
                       <td>
                         {{
-                          coMakersInformation[0].position
-                            ? coMakersInformation[0].position
-                            : noData
+                        coMakersInformation[0].position
+                        ? coMakersInformation[0].position
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -175,9 +175,9 @@
                       <td>Mobile No.</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_mobile_number
-                            ? coMakersInformation[0].co_mobile_number
-                            : noData
+                        coMakersInformation[0].co_mobile_number
+                        ? coMakersInformation[0].co_mobile_number
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -185,13 +185,13 @@
                       <td>Address</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_region
-                            ? coMakersInformation[0].co_region +
-                              ", " +
-                              coMakersInformation[0].co_province +
-                              ", " +
-                              coMakersInformation[0].co_street
-                            : noData
+                        coMakersInformation[0].co_region
+                        ? coMakersInformation[0].co_region +
+                        ", " +
+                        coMakersInformation[0].co_province +
+                        ", " +
+                        coMakersInformation[0].co_street
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -199,9 +199,9 @@
                       <td>Employment Status</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_employment_status
-                            ? coMakersInformation[0].co_employment_status
-                            : noData
+                        coMakersInformation[0].co_employment_status
+                        ? coMakersInformation[0].co_employment_status
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -209,9 +209,9 @@
                       <td>Date of Birth</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_date_of_birth
-                            ? coMakersInformation[0].co_date_of_birth
-                            : noData
+                        coMakersInformation[0].co_date_of_birth
+                        ? coMakersInformation[0].co_date_of_birth
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -219,9 +219,9 @@
                       <td>Age</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_age
-                            ? coMakersInformation[0].co_age
-                            : noData
+                        coMakersInformation[0].co_age
+                        ? coMakersInformation[0].co_age
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -229,9 +229,9 @@
                       <td>Office</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_office
-                            ? coMakersInformation[0].co_office
-                            : noData
+                        coMakersInformation[0].co_office
+                        ? coMakersInformation[0].co_office
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -239,9 +239,9 @@
                       <td>Office Tel No.</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_office_tel_number
-                            ? coMakersInformation[0].co_office_tel_number
-                            : noData
+                        coMakersInformation[0].co_office_tel_number
+                        ? coMakersInformation[0].co_office_tel_number
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -249,9 +249,9 @@
                       <td>Monthly Salary</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_monthly_salary
-                            ? coMakersInformation[0].co_monthly_salary
-                            : noData
+                        coMakersInformation[0].co_monthly_salary
+                        ? coMakersInformation[0].co_monthly_salary
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -259,9 +259,9 @@
                       <td>Years In Service</td>
                       <td>
                         {{
-                          coMakersInformation[0].co_years_in_service
-                            ? coMakersInformation[0].co_years_in_service
-                            : noData
+                        coMakersInformation[0].co_years_in_service
+                        ? coMakersInformation[0].co_years_in_service
+                        : noData
                         }}
                       </td>
                     </tr>
@@ -270,25 +270,14 @@
 
                 <mat-tab label="Loan Application PDF">
                   <div class="pdf-preview-container">
-                    <button
-                      mat-raised-button
-                      color="primary"
-                      (click)="generateAndPreviewPdf()"
-                      class="button-generate"
-                    >
+                    <button mat-raised-button color="primary" (click)="generateAndPreviewPdf()" class="button-generate">
                       Generate & Preview PDF
                     </button>
-                    <iframe
-                      #pdfPreview
-                      title="PDF Preview"
-                      width="595"
-                      height="842"
-                      style="
+                    <iframe #pdfPreview title="PDF Preview" width="595" height="842" style="
                         border: 1px solid #ccc;
                         display: block;
                         margin-top: 1rem;
-                      "
-                    ></iframe>
+                      "></iframe>
                   </div>
                 </mat-tab>
               </mat-tab-group>
@@ -297,85 +286,49 @@
             <mat-tab label="Uploaded Documents">
               <mat-tab-group>
                 <mat-tab label="Payslip of Applicant">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].payslipApplicant_path"
-                    [src]="transform(url.payslipApplicant)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].payslipApplicant_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].payslipApplicant_path" [src]="transform(url.payslipApplicant)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].payslipApplicant_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
 
                 <mat-tab label="Payslip of CoMaker">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].payslipComaker_path"
-                    [src]="transform(url.payslipComaker)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].payslipComaker_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].payslipComaker_path" [src]="transform(url.payslipComaker)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].payslipComaker_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
 
                 <mat-tab label="Id of Applicant">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].idApplicant_path"
-                    [src]="transform(url.idApplicant)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].idApplicant_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].idApplicant_path" [src]="transform(url.idApplicant)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].idApplicant_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
 
                 <mat-tab label="Id of CoMaker">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].idComaker_path"
-                    [src]="transform(url.idComaker)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].idComaker_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].idComaker_path" [src]="transform(url.idComaker)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].idComaker_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
 
                 <mat-tab label="CSC Appointment">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].cscAppointment_path"
-                    [src]="transform(url.csc)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].cscAppointment_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].cscAppointment_path" [src]="transform(url.csc)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].cscAppointment_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
 
                 <mat-tab label="Emergency Loan">
-                  <iframe
-                    *ngIf="this.documentsDetails[0].emergency_path"
-                    [src]="transform(url.emergency)"
-                    frameborder="0"
-                  ></iframe>
-                  <div
-                    class="no-uploaded-document"
-                    *ngIf="!this.documentsDetails[0].emergency_path"
-                  >
+                  <iframe *ngIf="this.documentsDetails[0].emergency_path" [src]="transform(url.emergency)"
+                    frameborder="0"></iframe>
+                  <div class="no-uploaded-document" *ngIf="!this.documentsDetails[0].emergency_path">
                     No Uploaded Document
                   </div>
                 </mat-tab>
@@ -386,32 +339,60 @@
       </div>
 
       <div class="buttons">
-        <button class="button-action" (click)="openEndorse()">
+
+        <!-- FOR ADMIN DEPARTMENT -->
+
+        <button class="button-action" (click)="openEndorse()"
+          *ngIf="department_id === 3 && !signatureDetails[0].signature_admin && loanDetails[0].status !== 'Rejected'">
           <span>Endorse</span>
         </button>
-        <button
-          class="button-action"
-          style="margin-left: 1rem"
-          (click)="openAssess()"
-          *ngIf="department_id === 3"
-        >
+
+        <button class="button-action" style="margin-left: 1rem" (click)="openAssess()" *ngIf="department_id === 3 && !assessmentDetails[0] && loanDetails[0].status !== 'Rejected'">
           <span>Assess</span>
         </button>
-        <button
-          class="button-action"
-          style="margin-left: 1rem"
-          (click)="openReject()"
-          *ngIf="department_id === 3"
-        >
+
+        <button class="button-action" style="margin-left: 1rem" (click)="openReject()" *ngIf="department_id === 3 && !signatureDetails[0].signature_admin && loanDetails[0].status !== 'Rejected'">
           <span>Reject</span>
         </button>
-        <button
-          class="button-action"
-          style="margin-left: 1rem"
-          (click)="openHrDialog()"
-          *ngIf="department_id === 1"
-        >
+
+        <button class="button-action"
+          *ngIf="department_id === 3 && signatureDetails[0].signature_admin && loanDetails[0].status !== 'Rejected'">
+          <span>Endorsed</span>
+        </button>
+
+        <button class="button-action" style="margin-left: 1rem" *ngIf="department_id === 3 && assessmentDetails[0] && loanDetails[0].status !== 'Rejected'">
+          <span>Assessed</span>
+        </button>
+
+        <!-- FOR LEGAL DEPARTMENT -->
+
+        <button class="button-action" (click)="openEndorse()"
+          *ngIf="department_id === 2 && !signatureDetails[0].signature_legal && loanDetails[0].status !== 'Rejected'">
+          <span>Endorse</span>
+        </button>
+
+        <button class="button-action" *ngIf="signatureDetails[0].signature_legal && department_id === 2">
+          <span>Endorsed</span>
+        </button>
+
+        <!-- FOR HR DEPARTMENT -->
+
+        <button class="button-action" (click)="openEndorse()"
+          *ngIf="department_id === 1 && !signatureDetails[0].signature_hr && loanDetails[0].status !== 'Rejected'">
+          <span>Endorse</span>
+        </button>
+
+        <button class="button-action" style="margin-left: 1rem" (click)="openHrDialog()"
+          *ngIf="department_id === 1 && !assessmentDetails[0] && loanDetails[0].status !== 'Rejected'">
           <span>Assess</span>
+        </button>
+
+        <button class="button-action" *ngIf="signatureDetails[0].signature_hr && department_id === 1">
+          <span>Endorsed</span>
+        </button>
+
+        <button class="button-action" style="margin-left: 1rem" *ngIf="assessmentDetails[0]">
+          <span>Assessed</span>
         </button>
       </div>
     </div>

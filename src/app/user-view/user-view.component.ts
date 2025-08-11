@@ -278,7 +278,7 @@ export class UserViewComponent {
 
     const data = {
       date_submitted: this.formatDateToLong(this.loanDetails[0].date_submitted),
-      loan_amount: this.loanDetails[0].loan_amount,
+      loan_amount: Number(this.loanDetails[0].loan_amount).toFixed(2),
       term: this.loanDetails[0].term,
       loan_application_number: this.loanDetails[0].loan_application_number,
       multi_purpose: this.loanDetails[0].type_of_loan.includes(
@@ -362,7 +362,7 @@ export class UserViewComponent {
       co_makers_specimen_signature_2: coMakerSignatureImage,
 
       pesos_word: this.numberToWords(this.loanDetails[0].loan_amount),
-      pesos_number: this.loanDetails[0].loan_amount,
+      pesos_number: Number(this.loanDetails[0].loan_amount).toFixed(2),
       borrower_signature: borrowerSignatureImage,
       borrower_name: [
         this.borrowersInformation[0]?.first_name ?? '',
@@ -570,7 +570,7 @@ export class UserViewComponent {
       { name: 'pesos_word', x: 65, y: 584, fontSize: 8 },
       { name: 'pesos_number', x: 280, y: 584, fontSize: 8 },
       { name: 'borrower_signature', x: 95, y: 715, fontSize: 8, isImage: true },
-      { name: 'borrower_name', x: 95, y: 727, fontSize: 8 },
+      { name: 'borrower_name', x: 80, y: 727, fontSize: 8 },
       { name: 'borrower_date', x: 310, y: 726, fontSize: 8 },
       {
         name: 'co_makers_signature',
@@ -602,7 +602,7 @@ export class UserViewComponent {
       { name: 'personnel_designation', x: 205, y: 945, fontSize: 8 },
       { name: 'personnel_date', x: 180, y: 957, fontSize: 8 },
       { name: 'legal_signature', x: 545, y: 910, fontSize: 8, isImage: true },
-      { name: 'legal_name', x: 560, y: 923, fontSize: 8 },
+      { name: 'legal_name', x: 545, y: 923, fontSize: 8 },
       { name: 'legal_designation', x: 555, y: 945, fontSize: 8 },
       { name: 'legal_date', x: 530, y: 957, fontSize: 8 },
     ];
@@ -724,9 +724,9 @@ export class UserViewComponent {
           this.assessmentDetails[0]?.borrowers_has_outstanding_balance ===
           'Yes',
         current_loan: !!this.assessmentDetails[0]?.current_loan_balance,
-        current_loan_balance: this.assessmentDetails[0]?.current_loan_balance,
+        current_loan_balance: Number(this.assessmentDetails[0]?.current_loan_balance).toFixed(2),
         past_due: !!this.assessmentDetails[0]?.past_due_loan,
-        past_due_loans: this.assessmentDetails[0]?.past_due_loan,
+        past_due_loans: Number(this.assessmentDetails[0]?.past_due_loan).toFixed(2),
         no_of_years_months:
           this.assessmentDetails[0]?.number_of_years_past_due > 0 ||
           this.assessmentDetails[0]?.number_of_months_past_due > 0,
@@ -737,13 +737,13 @@ export class UserViewComponent {
         for_renewal: this.assessmentDetails[0]?.paid_30_percent === 'Yes',
         percentage_of_principal:
           this.assessmentDetails[0]?.percentage_of_principal_paid,
-        principal_amount: this.assessmentDetails[0]?.principal_loan_amount,
-        outstanding_principal: this.assessmentDetails[0]?.principal,
-        outstanding_interest: this.assessmentDetails[0]?.interest,
-        net_proceeds: this.assessmentDetails[0]?.net_proceeds,
+        principal_amount: Number(this.assessmentDetails[0]?.principal_loan_amount).toFixed(2),
+        outstanding_principal: Number(this.assessmentDetails[0]?.principal).toFixed(2),
+        outstanding_interest: Number(this.assessmentDetails[0]?.interest).toFixed(2),
+        net_proceeds: Number(this.assessmentDetails[0]?.net_proceeds).toFixed(2),
         net_take_home_pay:
           this.assessmentDetails[0]?.net_take_home_pay_after_deduction,
-        monthly_amortization: this.assessmentDetails[0]?.monthly_amortization,
+        monthly_amortization: Number(this.assessmentDetails[0]?.monthly_amortization).toFixed(2),
         period_of_loan: this.assessmentDetails[0]?.period_of_loan,
         date_processed: this.assessmentDetails[0]?.computation_date_processed,
         remarks: this.assessmentDetails[0]?.remarks,
