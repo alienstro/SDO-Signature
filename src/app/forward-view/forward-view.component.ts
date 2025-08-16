@@ -105,8 +105,10 @@ export class ForwardViewComponent implements OnInit {
       };
     });
 
+    this.mergedDetails.sort((a, b) => b.application_id - a.application_id);
+
     this.dataSource.data = this.mergedDetails;
-    console.log('Merged Details:', this.mergedDetails);
+    console.log('Merged Details:', this.dataSource.data);
   }
 
   applyFilter(): void {

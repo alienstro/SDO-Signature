@@ -1475,7 +1475,7 @@ export class UserViewComponent {
           };
         }
 
-        console.log(assessment);
+        console.log("assessment: ", this.assessmentDetails[0]);
       });
 
     this.applicationService

@@ -1030,7 +1030,7 @@
           (click)="openAssess()"
           *ngIf="
             department_id === 3 &&
-            !assessmentDetails[0] &&
+            assessmentDetails[0].loan_application_form === '' &&
             loanDetails[0].status !== 'Rejected'
           "
         >
@@ -1066,7 +1066,7 @@
           style="margin-left: 1rem"
           *ngIf="
             department_id === 3 &&
-            assessmentDetails[0] &&
+            assessmentDetails[0].loan_application_form !== '' &&
             loanDetails[0].status !== 'Rejected'
           "
         >
@@ -1114,8 +1114,8 @@
           (click)="openHrDialog()"
           *ngIf="
             department_id === 1 &&
-            !assessmentDetails[0] &&
-            loanDetails[0].status !== 'Rejected'
+            loanDetails[0].status !== 'Rejected' &&
+            borrowersInformation[0].net_pay === null
           "
         >
           <span>Assess</span>
@@ -1131,7 +1131,7 @@
         <button
           class="button-action"
           style="margin-left: 1rem"
-          *ngIf="assessmentDetails[0] && department_id === 1"
+          *ngIf="department_id === 1 && borrowersInformation[0].net_pay !== null && loanDetails[0].status !== 'Rejected'"
         >
           <span>Assessed</span>
         </button>
