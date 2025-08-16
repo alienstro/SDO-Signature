@@ -44,9 +44,9 @@ export class RequestService {
     );
   }
 
-  rejectApprovalAdmin(data: any): Observable<any> {
+  rejectApprovalApplication(data: any): Observable<any> {
     console.log(data);
-    return this.http.post(`${API_URL}` + `/loanApplication/rejectAdmin`, data);
+    return this.http.post(`${API_URL}` + `/loanApplication/rejectApplicationOffice`, data);
   }
 
   assessLoanApplicationAdmin(data: any): Observable<any> {
