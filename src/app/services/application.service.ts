@@ -86,6 +86,10 @@ export class ApplicationService {
     return this.http.get<Assessment[]>(`${this.API_URL}/getAssessmentDetailsById/${applicationId}`);
   }
 
+  getStaffDetailsById(staff_id: number): Observable<any[]> {
+    return this.http.get<any[]>(`${API_URL}/staffUser/${staff_id}`);
+  }
+
   getCoMakersInformationById(applicationId: number): Observable<CoMakersInformation[]> {
     return this.http.get<CoMakersInformation[]>(`${this.API_URL}/coMakersInformationById/${applicationId}`);
   }

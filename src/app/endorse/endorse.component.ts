@@ -13,11 +13,12 @@ import { RequestService } from '../services/request.service';
 import { TokenService } from '../services/token.service';
 import { Router } from '@angular/router';
 import { Assessment, BorrowersInformation } from '../interface/interfaces';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-endorse',
   standalone: true,
-
+  imports: [CommonModule],
   templateUrl: './endorse.component.html',
   styleUrl: './endorse.component.css',
 })
@@ -34,6 +35,7 @@ export class EndorseComponent implements OnInit {
 
   borrowersInformation: BorrowersInformation[] = [{} as BorrowersInformation];
   assessmentInformation: Assessment[] = [{} as Assessment];
+  staffInformation: any;
 
   constructor(
     public dialogRef: MatDialogRef<EndorseComponent>,
@@ -101,6 +103,13 @@ export class EndorseComponent implements OnInit {
         this.signaturePad.fromDataURL(canvas.toDataURL());
       };
       image.src = imageDataUrl;
+    }
+  }
+
+  loadStaffSignatureToPad(): void {
+    const sig = this.staffInformation?.[0]?.signature;
+    if (sig && this.signaturePad) {
+      this.signaturePad.fromDataURL(sig);
     }
   }
 
@@ -248,6 +257,14 @@ export class EndorseComponent implements OnInit {
         this.assessmentInformation = Array.isArray(assessment)
           ? assessment
           : [assessment];
+      });
+
+    this.applicationService
+      .getStaffDetailsById(this.staff_id)
+      .subscribe((staff) => {
+        this.staffInformation = Array.isArray(staff) ? staff : [staff];
+
+        console.log('staff information: ', this.staffInformation);
       });
   }
 }
