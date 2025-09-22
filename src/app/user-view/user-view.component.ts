@@ -279,10 +279,17 @@ export class UserViewComponent {
         c.charCodeAt(0)
       );
 
-      if (base64.includes('jpeg') || base64.includes('jpg')) {
+      if (
+        base64.includes('data:image/jpeg') ||
+        base64.includes('data:image/jpg')
+      ) {
         return await pdfDoc.embedJpg(byteArray);
-      } else {
+      } else if (base64.includes('data:image/png')) {
         return await pdfDoc.embedPng(byteArray);
+      } else {
+        throw new Error(
+          'Unsupported image format. Only JPEG and PNG are supported.'
+        );
       }
     } catch (error) {
       console.error('Error converting base64 to image:', error);
