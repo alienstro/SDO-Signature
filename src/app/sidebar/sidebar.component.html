@@ -15,10 +15,10 @@
       </div>
 
       <div class="routes">
-        <button>
+        <button (click)="applications()">
           <img src="/forms.svg" alt="applicant forms img" />
 
-          <div class="button-title" (click)="applications()">
+          <div class="button-title">
             <span>Applications</span>
           </div>
         </button>
@@ -28,19 +28,11 @@
     <div class="bottom">
       <div class="logout">
         <div class="bottom-buttons">
-          <button
-            class="button-action"
-            (click)="changePassword()"
-          >
+          <button class="button-action" (click)="changePassword()">
             Change<br />
             Password
           </button>
-          <button
-            class="button-action"
-            (click)="logout()"
-          >
-            Logout
-          </button>
+          <button class="button-action" (click)="logout()">Logout</button>
         </div>
       </div>
     </div>

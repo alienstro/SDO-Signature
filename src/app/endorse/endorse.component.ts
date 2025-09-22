@@ -110,6 +110,8 @@ export class EndorseComponent implements OnInit {
     const sig = this.staffInformation?.[0]?.signature;
     if (sig && this.signaturePad) {
       this.signaturePad.fromDataURL(sig);
+    } else {
+      console.log("no sig")
     }
   }
 
